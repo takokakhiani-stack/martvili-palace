@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ka"><head><meta charset="utf-8"><script>/* theme + transition state, before first paint */(function(){var d=document.documentElement;try{if(localStorage.getItem('mp-theme')==='dark')d.setAttribute('data-theme','dark')}catch(e){}try{if(sessionStorage.getItem('pt'))d.classList.add('pt-on')}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ღირსშესანიშნაობები — Martvili Palace Hotel</title>
 <meta name="description" content="Martvili Palace Hotel: სასტუმრო მარტვილში და სამდღიანი ეთნო-გასტრონომიული ტური.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +47,8 @@ h2.hd{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5.2vw,4.6r
 .lead{font-size:clamp(1rem,1.3vw,1.15rem);color:var(--soft);max-width:34em}
 
 /* ---------- NAV ---------- */
-.nav{position:fixed;z-index:60;top:12px;left:50%;width:min(1240px,calc(100% - 24px));transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:8px 10px 8px 18px;border-radius:999px;border:1px solid transparent;transition:background .5s var(--ease),border-color .5s,box-shadow .5s,backdrop-filter .5s;animation:navIn 1s var(--ease) 1.6s both}
+.nav{position:fixed;z-index:60;top:12px;left:50%;width:min(1240px,calc(100% - 24px));transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:8px 10px 8px 18px;border-radius:999px;border:1px solid transparent;transition:background .5s var(--ease),border-color .5s,box-shadow .5s,backdrop-filter .5s;}
+html.pt-on .nav{z-index:401}
 @keyframes navIn{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
 .nav.sc{background:rgba(247,251,254,.62);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-color:rgba(255,255,255,.8);box-shadow:0 14px 40px -22px rgba(15,27,45,.45)}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:19px;white-space:nowrap}
@@ -458,6 +460,8 @@ footer.ft{position:relative;margin-top:60px;background:var(--night);color:#E8F0F
 /* page transition */
 .pt{position:fixed;inset:0;z-index:400;background:#E4EDF5;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translateY(-101%);will-change:transform}
 .pt{flex-direction:column;gap:14px;align-content:center}.pt img{height:140px;width:auto;opacity:.95}.pt span{font-family:var(--serif);font-size:clamp(2.4rem,4.6vw,3.8rem);color:var(--ink);letter-spacing:-.01em}
+.pt.is-covering{transform:translateY(0);pointer-events:all}
+html[data-theme=dark].pt-on{color-scheme:dark}
 .pt.in-anim{transform:translateY(0);animation:ptOut .9s var(--ease) .05s forwards}
 .pt.go{transform:translateY(0);animation:ptIn .55s var(--ease) forwards;pointer-events:all}
 @keyframes ptOut{from{transform:translateY(0)}to{transform:translateY(-101%)}}
@@ -908,7 +912,34 @@ html[data-theme=dark] .tm-box{background:linear-gradient(160deg,#1B2A38,#14202B)
 html[data-theme=dark] .tm-pt text{stroke:rgba(30,30,32,.95)}html[data-theme=dark] .tm-card,html[data-theme=dark] .tm-ctl button,html[data-theme=dark] .tm-leg{background:rgba(40,40,44,.92);color:var(--ink)}
 
 .soc{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 10px}.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;color:inherit;opacity:.9;transition:background .3s,color .3s,transform .4s,opacity .3s}.soc a:hover{background:#FFF004;border-color:#FFF004;color:#0F1B2D;opacity:1;transform:translateY(-3px)}.soc svg{width:20px;height:20px;fill:currentColor}.soc text{font:800 9.5px system-ui,sans-serif;fill:currentColor}
-</style></head><body>
+/* yellow buttons carry black text */
+.chips button,.chips button.on{background:var(--yel);border-color:var(--yel);color:#111}
+.chips button.on{box-shadow:0 0 0 2px var(--pale),0 0 0 4px var(--ink)}
+html[data-theme=dark] .face .num,html[data-theme=dark] .rmeta .rpr,html[data-theme=dark] .rd-go,html[data-theme=dark] .dnav a:hover,html[data-theme=dark] .dlg-x:hover,html[data-theme=dark] .tm-ctl button:hover,html[data-theme=dark] .lens-btns button:hover{color:#111}
+html[data-theme=dark] .lbx,html[data-theme=dark] .lbn,html[data-theme=dark] .rdet-x,html[data-theme=dark] .rg-nav,html[data-theme=dark] .rbtn:hover,html[data-theme=dark] .toast,html[data-theme=dark] .calclr:hover,html[data-theme=dark] .nav.mopen .burger{background:var(--yel)!important;color:#111!important}
+html[data-theme=dark] .pillb:not(.yel)::before{background:var(--yel)}
+html[data-theme=dark] .pillb:not(.yel):hover{color:#111}
+</style></head><body><script>(function(){
+var p=document.createElement('div');p.className='pt';p.innerHTML='<img src="img/tree.png" alt=""><span>Martvili Palace</span>';document.body.appendChild(p);
+/* arriving from another page: stay covered until the new page is ready, then lift */
+try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');p.classList.add('is-covering');document.documentElement.classList.add('pt-on');
+  var lifted=false,lift=function(){if(lifted)return;lifted=true;requestAnimationFrame(function(){requestAnimationFrame(function(){if(p.classList.contains('is-covering'))p.className='pt in-anim';if(getComputedStyle(p).display==='none')document.documentElement.classList.remove('pt-on')})})};
+  document.addEventListener('DOMContentLoaded',function(){
+    var loaded=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)});
+    Promise.all([loaded,document.fonts?document.fonts.ready:0]).then(lift,lift);setTimeout(lift,2500);
+  });
+}}catch(e){}
+p.addEventListener('animationend',function(){if(!p.classList.contains('go'))document.documentElement.classList.remove('pt-on')});
+addEventListener('pageshow',function(e){if(e.persisted){p.className='pt';document.documentElement.classList.remove('pt-on')}});
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;
+  var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:)/.test(h))return;
+  var u=h.split('#')[0];if(!u||u===location.pathname.split('/').pop())return;
+  e.preventDefault();try{sessionStorage.setItem('pt','1')}catch(x){}
+  p.className='pt go';document.documentElement.classList.add('pt-on');setTimeout(function(){location.href=h},520);
+});
+})();
+</script>
 <nav class="nav sc" id="nav" aria-label="მთავარი ნავიგაცია">
   <a class="logo" href="index.html" aria-label="Martvili Palace — მთავარი"><img class="tree" src="img/tree.png" alt="" width="62" height="30"><span>Martvili Palace</span></a>
   <div class="nl"><a class="ul" href="rooms.html">ნომრები</a><a class="ul" data-en="Tours" data-ru="Туры" href="tours.html">ტურისტული პაკეტები</a><a class="ul" data-en="Sights" data-ru="Места" href="sights.html" aria-current="page">ღირსშესანიშნაობები</a><a class="ul" data-en="Gallery" data-ru="Галерея" href="gallery.html">ფოტოგალერეა</a><a class="ul" data-en="Location" data-ru="Локация" href="location.html">მდებარეობა</a></div>
@@ -969,19 +1000,7 @@ $('#chips').addEventListener('click',function(e){var b=e.target.closest('button'
 if(location.hash){setTimeout(function(){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:'center'})},400)}
 })();
 
-</script><script>(function(){
-var p=document.createElement('div');p.className='pt';p.innerHTML='<img src="img/tree.png" alt=""><span>Martvili Palace</span>';document.body.appendChild(p);
-try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');p.classList.add('in-anim')}}catch(e){}
-addEventListener('pageshow',function(e){if(e.persisted){p.className='pt'}});
-document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;
-  var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:)/.test(h))return;
-  var u=h.split('#')[0];if(!u||u===location.pathname.split('/').pop())return;
-  e.preventDefault();try{sessionStorage.setItem('pt','1')}catch(x){}
-  p.className='pt go';setTimeout(function(){location.href=h},520);
-});
-})();
-
+</script><script>
 (function(){
 var wa=document.getElementById('waBtn');
 if(wa&&(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&innerWidth<900))){wa.href='tel:+995593800700';wa.removeAttribute('target');wa.setAttribute('aria-label','დარეკვა: +995 593 800 700')}
@@ -1041,7 +1060,9 @@ addEventListener('load',fit);fit();
 if(window.ResizeObserver){var ro=new ResizeObserver(q);ro.observe(nav);ro.observe(logo);nl.querySelectorAll('a').forEach(function(a){ro.observe(a)});nr.querySelectorAll('a,button').forEach(function(a){ro.observe(a)})}
 [300,900,1800,3500].forEach(function(t){setTimeout(fit,t)});
 })();
-</script><script>var I18N_D=[["ტურის დაწყება","Start the tour","Начать тур"],["გაჩერება","Stop","Остановить"],["თავიდან","Replay","Заново"],["ყველა ადგილი","All places","Все места"],["ვრცლად","Read more","Подробнее"],["წაჩხურის ტაძარი","Tskhuri Church","Церковь Цачхури"],["აბაშა","Abasha","Абаша"],["სალხინო","Salkhino","Салхино"],
+</script><script>var I18N_D=[
+["25 მ², აივანი და ქალაქის ხედი; 3 ცალი საწოლი, კონდიციონერი და უფასო Wi-Fi.","25 m², balcony and city view; 3 beds, air conditioning and free Wi-Fi.","25 м², балкон и вид на город; 3 кровати, кондиционер и бесплатный Wi-Fi."],["18 მ², აივანი და ქალაქის ხედი; კონდიციონერი, TV და მინიბარი.","18 m², balcony and city view; air conditioning, TV and minibar.","18 м², балкон и вид на город; кондиционер, телевизор и мини-бар."],["25 მ², აივანი და ქალაქის ხედი; 2 ცალი საწოლი, კონდიციონერი და მინიბარი.","25 m², balcony and city view; 2 beds, air conditioning and minibar.","25 м², балкон и вид на город; 2 кровати, кондиционер и мини-бар."],["2 სტუმარი · 3 ცალი საწოლი","2 guests · 3 twin beds","2 гостя · 3 односпальные кровати"],["2 სტუმარი · ორადგილიანი ან ცალ-ცალკე საწოლები","2 guests · Double bed or twin beds","2 гостя · Двуспальная кровать или две односпальные"],["2 სტუმარი · ცალ-ცალკე საწოლები","2 guests · Twin beds","2 гостя · Раздельные кровати"],["Majd · არაბეთის საემიროები","Majd · UAE","Majd · ОАЭ"],
+["ტურის დაწყება","Start the tour","Начать тур"],["გაჩერება","Stop","Остановить"],["თავიდან","Replay","Заново"],["ყველა ადგილი","All places","Все места"],["ვრცლად","Read more","Подробнее"],["წაჩხურის ტაძარი","Tskhuri Church","Церковь Цачхури"],["აბაშა","Abasha","Абаша"],["სალხინო","Salkhino","Салхино"],
 
 // months, weekdays
 ["იანვარი","January","Январь"],["თებერვალი","February","Февраль"],["მარტი","March","Март"],["აპრილი","April","Апрель"],["მაისი","May","Май"],["ივნისი","June","Июнь"],["ივლისი","July","Июль"],["აგვისტო","August","Август"],["სექტემბერი","September","Сентябрь"],["ოქტომბერი","October","Октябрь"],["ნოემბერი","November","Ноябрь"],["დეკემბერი","December","Декабрь"],
