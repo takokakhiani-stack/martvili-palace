@@ -1,0 +1,955 @@
+{
+ "tours": [
+  {
+   "id": "martvili-3day",
+   "home": true,
+   "home_order": 1,
+   "title": {
+    "ka": "სამდღიანი ტური",
+    "en": "Three-day tour",
+    "ru": "Трёхдневный тур"
+   },
+   "card": {
+    "title": {
+     "ka": "სამდღიანი ტური მარტვილში",
+     "en": "Three-day tour in Martvili",
+     "ru": "Трёхдневный тур в Мартвили"
+    },
+    "text": {
+     "ka": "ისტორია, ბუნება და გემო: დადიანების სასახლე, კანიონები, ჩანჩქერები, ყველი, ჩაი და ღვინო.",
+     "en": "History, nature and taste: the Dadiani palace, canyons, waterfalls, cheese, tea and wine.",
+     "ru": "История, природа и вкус: дворец Дадиани, каньоны, водопады, сыр, чай и вино."
+    },
+    "badge": {
+     "ka": "3 დღე",
+     "en": "3 days",
+     "ru": "3 дня"
+    },
+    "tags": [
+     {
+      "ka": "ისტორია",
+      "en": "History",
+      "ru": "История"
+     },
+     {
+      "ka": "ბუნება",
+      "en": "Nature",
+      "ru": "Природа"
+     },
+     {
+      "ka": "გემო",
+      "en": "Taste",
+      "ru": "Вкус"
+     }
+    ],
+    "image": "img/canyon2.jpg",
+    "image_alt": {
+     "ka": "მარტვილის კანიონი",
+     "en": "Martvili Canyon",
+     "ru": "Мартвильский каньон"
+    }
+   },
+   "video": {
+    "poster": "img/reel.jpg",
+    "src": {
+     "ka": "img/reel.mp4",
+     "en": "img/reel.mp4",
+     "ru": "img/reel.mp4"
+    },
+    "label": {
+     "ka": "სამდღიანი ტურის ვიდეო",
+     "en": "Three-day tour video",
+     "ru": "Видео трёхдневного тура"
+    },
+    "tag": {
+     "ka": "ვიდეო",
+     "en": "Video",
+     "ru": "Видео"
+    },
+    "heading": {
+     "ka": "სამდღიანი ტური ერთ ვიდეოში",
+     "en": "The three-day tour in one video",
+     "ru": "Трёхдневный тур в одном видео"
+    },
+    "text": {
+     "ka": "ჩანჩქერები, კანიონები, დადიანების სასახლე, ყველი, ჩაი და ღვინო — ისე, როგორც მათ ტურში ნახავთ.",
+     "en": "Waterfalls, canyons, the Dadiani palace, cheese, tea and wine — just as you will see them on the tour.",
+     "ru": "Водопады, каньоны, дворец Дадиани, сыр, чай и вино — так, как вы увидите их в туре."
+    }
+   },
+   "heading": [
+    {
+     "ka": "სამდღიანი ტური",
+     "en": "Three-day tour",
+     "ru": "Трёхдневный тур"
+    },
+    {
+     "ka": "მარტვილში.",
+     "en": "in Martvili.",
+     "ru": "в Мартвили."
+    }
+   ],
+   "intro": {
+    "ka": "ექსკლუზიური ეთნო-გასტრონომიული, ისტორიული და ბუნებრივი მოგზაურობა: დადიანების სასახლეები, კანიონები, ჩანჩქერები, ყველი, ჩაი და ღვინო.",
+    "en": "An exclusive ethno-gastronomic, historical and nature journey: Dadiani palaces, canyons, waterfalls, cheese, tea and wine.",
+    "ru": "Эксклюзивное этно-гастрономическое, историческое и природное путешествие: дворцы Дадиани, каньоны, водопады, сыр, чай и вино."
+   },
+   "days": [
+    {
+     "title": {
+      "ka": "დადიანების *მემკვიდრეობა*",
+      "en": "The Dadiani *heritage*",
+      "ru": "Наследие *Дадиани*"
+     },
+     "info": {
+      "ka": "გასვლა 09:00 · დაბრუნება სასტუმროში 15:45",
+      "en": "departure 09:00 · return to the hotel 15:45",
+      "ru": "выезд 09:00 · возвращение в отель 15:45"
+     },
+     "note": {
+      "ka": "19:00-დან — საღამოს პიკნიკი",
+      "en": "From 19:00 — evening picnic",
+      "ru": "С 19:00 — вечерний пикник"
+     },
+     "start": {
+      "ka": "09:00 გასვლა",
+      "en": "09:00 departure",
+      "ru": "09:00 выезд"
+     },
+     "end": {
+      "ka": "15:45 დაბრუნება",
+      "en": "15:45 return",
+      "ru": "15:45 возвращение"
+     },
+     "back_hour": 15.75,
+     "schedule": [
+      {
+       "from": 9,
+       "to": 15.75,
+       "type": "tour",
+       "label": {
+        "ka": "ტური",
+        "en": "Tour",
+        "ru": "Тур"
+       },
+       "info": {
+        "ka": "ტური: აბედათი, მონასტერი, სალხინო, წაჩხური, თალერი",
+        "en": "Tour: Abedati, the monastery, Salkhino, Tskhachuri, Taleri",
+        "ru": "Тур: Абедати, монастырь, Салхино, Цачхури, Талери"
+       }
+      },
+      {
+       "from": 19,
+       "to": 20,
+       "type": "picnic",
+       "label": {
+        "ka": "პიკნიკი",
+        "en": "Picnic",
+        "ru": "Пикник"
+       },
+       "info": {
+        "ka": "საღამოს პიკნიკი",
+        "en": "Evening picnic",
+        "ru": "Вечерний пикник"
+       }
+      }
+     ],
+     "stops": [
+      {
+       "title": {
+        "ka": "აბედათის ციხე",
+        "en": "Abedati Fortress",
+        "ru": "Крепость Абедати"
+       },
+       "info": {
+        "ka": "15 კმ · ≈25 წთ გზაში · დათვალიერება 30 წთ",
+        "en": "15 km · ≈25 min drive · 30 min visit",
+        "ru": "15 км · ≈25 мин в пути · осмотр 30 мин"
+       },
+       "text": {
+        "ka": "IV–VI სს. ეგრისის სამეფოს (კოლხეთი) საყრდენი, რომელიც აბაშის ველს იცავდა.",
+        "en": "A 4th–6th century stronghold of the Kingdom of Egrisi (Colchis) that guarded the Abasha plain.",
+        "ru": "Опорный пункт Эгрисского царства (Колхида) IV–VI вв., защищавший долину Абаши."
+       },
+       "tag": {
+        "ka": "აბედათი",
+        "en": "Abedati",
+        "ru": "Абедати"
+       },
+       "image": "img/monast.jpg",
+       "image_position": "30% 50%",
+       "color": "#DCE8F4"
+      },
+      {
+       "title": {
+        "ka": "მარტვილის მონასტერი",
+        "en": "Martvili Monastery",
+        "ru": "Мартвильский монастырь"
+       },
+       "info": {
+        "ka": "15 კმ · ≈25 წთ · დათვალიერება 30 წთ",
+        "en": "15 km · ≈25 min · 30 min visit",
+        "ru": "15 км · ≈25 мин · осмотр 30 мин"
+       },
+       "text": {
+        "ka": "VII ს. აქ გაიზარდა დიდი მეფე დავით აღმაშენებელი.",
+        "en": "7th century. The great King David the Builder grew up here.",
+        "ru": "VII в. Здесь вырос великий царь Давид Строитель."
+       },
+       "tag": {
+        "ka": "მონასტერი",
+        "en": "Monastery",
+        "ru": "Монастырь"
+       },
+       "image": "img/monast.jpg",
+       "image_position": "70% 50%",
+       "color": "#E3EEF8"
+      },
+      {
+       "title": {
+        "ka": "დადიანების სასახლე, სალხინო",
+        "en": "Dadiani Palace, Salkhino",
+        "ru": "Дворец Дадиани, Салхино"
+       },
+       "info": {
+        "ka": "16 კმ · ≈30 წთ · დათვალიერება 30 წთ",
+        "en": "16 km · ≈30 min · 30 min visit",
+        "ru": "16 км · ≈30 мин · осмотр 30 мин"
+       },
+       "text": {
+        "ka": "სამეგრელოს მთავრების საზაფხულო რეზიდენცია და მარანი ასწლოვანი ქვევრებით.",
+        "en": "The summer residence of the Princes of Samegrelo and a wine cellar with century-old qvevri.",
+        "ru": "Летняя резиденция правителей Самегрело и марани со столетними квеври."
+       },
+       "tag": {
+        "ka": "სალხინო",
+        "en": "Salkhino",
+        "ru": "Салхино"
+       },
+       "image": "img/dadiani.jpg",
+       "image_position": "50% 50%",
+       "color": "#FFF0A6"
+      },
+      {
+       "title": {
+        "ka": "წაჩხურის ტაძარი და ჩანჩქერი",
+        "en": "Tskhachuri Church and waterfall",
+        "ru": "Храм Цачхури и водопад"
+       },
+       "info": {
+        "ka": "7 კმ · ≈15 წთ · დათვალიერება 1 საათი",
+        "en": "7 km · ≈15 min · 1 hour visit",
+        "ru": "7 км · ≈15 мин · осмотр 1 час"
+       },
+       "text": {
+        "ka": "წმინდა მთავარანგელოზთა ტაძარი (VII ს.); ჩანჩქერი ტაძრიდან 300 მეტრშია.",
+        "en": "Church of the Holy Archangels (7th c.); the waterfall is 300 metres from the church.",
+        "ru": "Храм Святых Архангелов (VII в.); водопад находится в 300 метрах от храма."
+       },
+       "tag": {
+        "ka": "წაჩხური",
+        "en": "Tskhachuri",
+        "ru": "Цачхури"
+       },
+       "image": "img/fall.jpg",
+       "image_position": "50% 50%",
+       "color": "#D6E6F5"
+      },
+      {
+       "title": {
+        "ka": "სადილი „ტერასა ტალერი“",
+        "en": "Lunch at “Terrace Taleri”",
+        "ru": "Обед в «Терраса Талери»"
+       },
+       "info": {
+        "ka": "სოფელი თალერი · 9 კმ · ≈15 წთ",
+        "en": "Taleri village · 9 km · ≈15 min",
+        "ru": "Село Талери · 9 км · ≈15 мин"
+       },
+       "text": {
+        "ka": "დღის კულმინაცია — ტრადიციული სადილი ტერასაზე.",
+        "en": "The highlight of the day — a traditional lunch on the terrace.",
+        "ru": "Кульминация дня — традиционный обед на террасе."
+       },
+       "tag": {
+        "ka": "თალერი",
+        "en": "Taleri",
+        "ru": "Талери"
+       },
+       "image": "img/rest.jpg",
+       "image_position": "50% 50%",
+       "color": "#C9DDF0"
+      }
+     ]
+    },
+    {
+     "title": {
+      "ka": "ჩანჩქერები *და კანიონები*",
+      "en": "Waterfalls *and canyons*",
+      "ru": "Водопады *и каньоны*"
+     },
+     "info": {
+      "ka": "საუზმე 09:00–10:00 · გასვლა 10:00 · დაბრუნება 18:10",
+      "en": "breakfast 09:00–10:00 · departure 10:00 · return 18:10",
+      "ru": "завтрак 09:00–10:00 · выезд 10:00 · возвращение 18:10"
+     },
+     "note": {
+      "ka": "19:00-დან — საღამოს პიკნიკი",
+      "en": "From 19:00 — evening picnic",
+      "ru": "С 19:00 — вечерний пикник"
+     },
+     "start": {
+      "ka": "10:00 გასვლა",
+      "en": "10:00 departure",
+      "ru": "10:00 выезд"
+     },
+     "end": {
+      "ka": "18:10 დაბრუნება",
+      "en": "18:10 return",
+      "ru": "18:10 возвращение"
+     },
+     "back_hour": 18.17,
+     "schedule": [
+      {
+       "from": 9,
+       "to": 10,
+       "type": "meal",
+       "label": {
+        "ka": "საუზმე",
+        "en": "Breakfast",
+        "ru": "Завтрак"
+       },
+       "info": {
+        "ka": "საუზმე სასტუმროში",
+        "en": "Breakfast at the hotel",
+        "ru": "Завтрак в отеле"
+       }
+      },
+      {
+       "from": 10,
+       "to": 13.83,
+       "type": "tour",
+       "label": {
+        "ka": "ტური",
+        "en": "Tour",
+        "ru": "Тур"
+       },
+       "info": {
+        "ka": "აბგესი · კანიონი · კაგუ",
+        "en": "Abgesi · Canyon · Kagu",
+        "ru": "Абгеси · Каньон · Каги"
+       }
+      },
+      {
+       "from": 13.83,
+       "to": 15.83,
+       "type": "meal",
+       "label": {
+        "ka": "სადილი",
+        "en": "Lunch",
+        "ru": "Обед"
+       },
+       "info": {
+        "ka": "სადილი „ლებაჩეში“",
+        "en": "Lunch at “Lebache”",
+        "ru": "Обед в «Лебаче»"
+       }
+      },
+      {
+       "from": 16,
+       "to": 18,
+       "type": "highlight",
+       "label": {
+        "ka": "აბაშა",
+        "en": "Abasha",
+        "ru": "Абаша"
+       },
+       "info": {
+        "ka": "აბაშა — პანორამები და დასვენება",
+        "en": "Abasha — panoramas and relaxation",
+        "ru": "Абаша — панорамы и отдых"
+       }
+      },
+      {
+       "from": 18,
+       "to": 18.17,
+       "type": "tour",
+       "info": {
+        "ka": "გზა სასტუმრომდე",
+        "en": "Road back to the hotel",
+        "ru": "Дорога до отеля"
+       }
+      },
+      {
+       "from": 19,
+       "to": 20,
+       "type": "picnic",
+       "label": {
+        "ka": "პიკნიკი",
+        "en": "Picnic",
+        "ru": "Пикник"
+       },
+       "info": {
+        "ka": "საღამოს პიკნიკი",
+        "en": "Evening picnic",
+        "ru": "Вечерний пикник"
+       }
+      }
+     ],
+     "stops": [
+      {
+       "title": {
+        "ka": "აბგესის ჩანჩქერი",
+        "en": "Abgesi Waterfall",
+        "ru": "Водопад Абгеси"
+       },
+       "info": {
+        "ka": "4,5 კმ · ≈10 წთ · დათვალიერება 40 წთ",
+        "en": "4.5 km · ≈10 min · 40 min visit",
+        "ru": "4,5 км · ≈10 мин · осмотр 40 мин"
+       },
+       "text": {
+        "ka": "ენერგიული დასაწყისი დღისთვის — მარტვილიდან რამდენიმე წუთში.",
+        "en": "An energetic start to the day — just a few minutes from Martvili.",
+        "ru": "Бодрое начало дня — в нескольких минутах от Мартвили."
+       },
+       "tag": {
+        "ka": "აბგესი",
+        "en": "Abgesi",
+        "ru": "Абгеси"
+       },
+       "image": "img/d2.jpg",
+       "image_position": "50% 50%",
+       "color": "#DAEAF3"
+      },
+      {
+       "title": {
+        "ka": "მარტვილის კანიონი",
+        "en": "Martvili Canyon",
+        "ru": "Мартвильский каньон"
+       },
+       "info": {
+        "ka": "1 კმ · ≈5 წთ · დათვალიერება ≈1,5 საათი",
+        "en": "1 km · ≈5 min · ≈1.5 hour visit",
+        "ru": "1 км · ≈5 мин · осмотр ≈1,5 часа"
+       },
+       "text": {
+        "ka": "ნავი (ამინდის მიხედვით) და ფეხით ბილიკები. ბილეთი, ნავი და გიდი ტურში შედის.",
+        "en": "A boat ride (weather permitting) and walking trails. Ticket, boat and guide are included in the tour.",
+        "ru": "Лодка (в зависимости от погоды) и пешие тропы. Билет, лодка и гид входят в тур."
+       },
+       "tag": {
+        "ka": "კანიონი",
+        "en": "Canyon",
+        "ru": "Каньон"
+       },
+       "image": "img/kayak.jpg",
+       "image_position": "50% 50%",
+       "color": "#CFE6F0"
+      },
+      {
+       "title": {
+        "ka": "კაგუს ჩანჩქერი",
+        "en": "Kagu Waterfall",
+        "ru": "Водопад Каги"
+       },
+       "info": {
+        "ka": "8 კმ · ≈15 წთ · დათვალიერება 30 წთ",
+        "en": "8 km · ≈15 min · 30 min visit",
+        "ru": "8 км · ≈15 мин · осмотр 30 мин"
+       },
+       "text": {
+        "ka": "კლდეებზე ჩამომდინარე ჩანჩქერი, რბილი ხავსით დაფარული ქანებით.",
+        "en": "A waterfall cascading down the rocks, covered with soft moss.",
+        "ru": "Водопад, стекающий по скалам, покрытым мягким мхом."
+       },
+       "tag": {
+        "ka": "კაგუ",
+        "en": "Kagu",
+        "ru": "Каги"
+       },
+       "image": "img/moss.jpg",
+       "image_position": "50% 40%",
+       "color": "#E0EEF6"
+      },
+      {
+       "title": {
+        "ka": "სადილი რესტორან „ლებაჩეში“",
+        "en": "Lunch at the “Lebache” restaurant",
+        "ru": "Обед в ресторане «Лебаче»"
+       },
+       "info": {
+        "ka": "13:50 – 15:50",
+        "en": "13:50 – 15:50",
+        "ru": "13:50 – 15:50"
+       },
+       "text": {
+        "ka": "მშვიდი, უჩქარი სადილი მდინარე აბაშის ნაპირას.",
+        "en": "A calm, unhurried lunch on the bank of the Abasha River.",
+        "ru": "Спокойный неспешный обед на берегу реки Абаша."
+       },
+       "tag": {
+        "ka": "ლებაჩე",
+        "en": "Lebache",
+        "ru": "Лебаче"
+       },
+       "image": "img/rest.jpg",
+       "image_position": "50% 50%",
+       "color": "#FFEFA0"
+      },
+      {
+       "title": {
+        "ka": "აბაშა: პანორამები და დასვენება",
+        "en": "Abasha: panoramas and relaxation",
+        "ru": "Абаша: панорамы и отдых"
+       },
+       "info": {
+        "ka": "2 კმ · ≈10 წთ · 16:00 – 18:00",
+        "en": "2 km · ≈10 min · 16:00 – 18:00",
+        "ru": "2 км · ≈10 мин · 16:00 – 18:00"
+       },
+       "text": {
+        "ka": "მშვიდი დასვენება მდინარე აბაშის ნაპირას.",
+        "en": "A quiet rest on the bank of the Abasha River.",
+        "ru": "Спокойный отдых на берегу реки Абаша."
+       },
+       "tag": {
+        "ka": "აბაშა",
+        "en": "Abasha",
+        "ru": "Абаша"
+       },
+       "image": "img/d4.jpg",
+       "image_position": "50% 50%",
+       "color": "#C7DCEE"
+      }
+     ]
+    },
+    {
+     "title": {
+      "ka": "ყველი, ჩაი *და ღვინო*",
+      "en": "Cheese, tea *and wine*",
+      "ru": "Сыр, чай *и вино*"
+     },
+     "info": {
+      "ka": "საუზმე 09:00–10:00 · გასვლა 10:00 · დაბრუნება 17:00",
+      "en": "breakfast 09:00–10:00 · departure 10:00 · return 17:00",
+      "ru": "завтрак 09:00–10:00 · выезд 10:00 · возвращение 17:00"
+     },
+     "note": {
+      "ka": "19:00-დან — საღამოს პიკნიკი",
+      "en": "From 19:00 — evening picnic",
+      "ru": "С 19:00 — вечерний пикник"
+     },
+     "start": {
+      "ka": "10:00 გასვლა",
+      "en": "10:00 departure",
+      "ru": "10:00 выезд"
+     },
+     "end": {
+      "ka": "17:00 დაბრუნება",
+      "en": "17:00 return",
+      "ru": "17:00 возвращение"
+     },
+     "back_hour": 17,
+     "schedule": [
+      {
+       "from": 9,
+       "to": 10,
+       "type": "meal",
+       "label": {
+        "ka": "საუზმე",
+        "en": "Breakfast",
+        "ru": "Завтрак"
+       },
+       "info": {
+        "ka": "საუზმე სასტუმროში",
+        "en": "Breakfast at the hotel",
+        "ru": "Завтрак в отеле"
+       }
+      },
+      {
+       "from": 10,
+       "to": 13.75,
+       "type": "tour",
+       "label": {
+        "ka": "ტური",
+        "en": "Tour",
+        "ru": "Тур"
+       },
+       "info": {
+        "ka": "გურძემი · დიდი ჭყონი",
+        "en": "Gurdzemi · Didi Chkoni",
+        "ru": "Гурдземи · Диди Чкони"
+       }
+      },
+      {
+       "from": 13.75,
+       "to": 16.25,
+       "type": "highlight",
+       "label": {
+        "ka": "ღვინო და სადილი",
+        "en": "Wine and lunch",
+        "ru": "Вино и обед"
+       },
+       "info": {
+        "ka": "სალხინო — ღვინო და სადილი",
+        "en": "Salkhino — wine and lunch",
+        "ru": "Салхино — вино и обед"
+       }
+      },
+      {
+       "from": 16.25,
+       "to": 17,
+       "type": "tour",
+       "info": {
+        "ka": "გზა სასტუმრომდე",
+        "en": "Road back to the hotel",
+        "ru": "Дорога до отеля"
+       }
+      },
+      {
+       "from": 19,
+       "to": 20,
+       "type": "picnic",
+       "label": {
+        "ka": "პიკნიკი",
+        "en": "Picnic",
+        "ru": "Пикник"
+       },
+       "info": {
+        "ka": "საღამოს პიკნიკი",
+        "en": "Evening picnic",
+        "ru": "Вечерний пикник"
+       }
+      }
+     ],
+     "stops": [
+      {
+       "title": {
+        "ka": "გურძემი — ყველი",
+        "en": "Gurdzemi — cheese",
+        "ru": "Гурдземи — сыр"
+       },
+       "info": {
+        "ka": "15 კმ · ≈25 წთ სასტუმროდან",
+        "en": "15 km · ≈25 min from the hotel",
+        "ru": "15 км · ≈25 мин от отеля"
+       },
+       "text": {
+        "ka": "მოწველისა და ყველის დამზადების მასტერკლასი; ყველისა და რძის პროდუქტების დეგუსტაცია: სულგუნი, შებოლილი სულგუნი, დაძველებული ყველი, გაუდა, ნადუღი, მაწონი.",
+        "en": "A masterclass in milking and cheesemaking, and a tasting of cheese and dairy products: sulguni, smoked sulguni, aged cheese, gouda, nadughi and matsoni.",
+        "ru": "Мастер-класс по дойке и приготовлению сыра; дегустация сыров и молочных продуктов: сулугуни, копчёный сулугуни, выдержанный сыр, гауда, надуги, мацони."
+       },
+       "tag": {
+        "ka": "გურძემი",
+        "en": "Gurdzemi",
+        "ru": "Гурдземи"
+       },
+       "image": "img/cheese.jpg",
+       "image_position": "50% 50%",
+       "color": "#E3ECF4"
+      },
+      {
+       "title": {
+        "ka": "დიდი ჭყონი — ჩაი",
+        "en": "Didi Chkoni — tea",
+        "ru": "Диди Чкони — чай"
+       },
+       "info": {
+        "ka": "12 კმ სასტუმროდან · 10 წთ გურძემიდან",
+        "en": "12 km from the hotel · 10 min from Gurdzemi",
+        "ru": "12 км от отеля · 10 мин от Гурдземи"
+       },
+       "text": {
+        "ka": "ჩაის პლანტაცია, ფაბრიკა და 7 სახეობის ჩაის დეგუსტაცია.",
+        "en": "A tea plantation, a factory and a tasting of 7 kinds of tea.",
+        "ru": "Чайная плантация, фабрика и дегустация 7 видов чая."
+       },
+       "tag": {
+        "ka": "დიდი ჭყონი",
+        "en": "Didi Chkoni",
+        "ru": "Диди Чкони"
+       },
+       "image": "img/tea.jpg",
+       "image_position": "45% 50%",
+       "color": "#FFF0A6"
+      },
+      {
+       "title": {
+        "ka": "სალხინო — ღვინო და სადილი",
+        "en": "Salkhino — wine and lunch",
+        "ru": "Салхино — вино и обед"
+       },
+       "info": {
+        "ka": "13:45 – 16:15",
+        "en": "13:45 – 16:15",
+        "ru": "13:45 – 16:15"
+       },
+       "text": {
+        "ka": "ოჯალეშის ვენახი, მარანი, 6 სახეობის ღვინო და ჭაჭა წასახემსებლით. ტრადიციული მეგრული სადილი: ხარჩო, ელარჯი, კალმახი, ხაჭაპური და მჭადი.",
+        "en": "An Ojaleshi vineyard, a wine cellar, 6 kinds of wine and chacha with snacks. A traditional Megrelian lunch: kharcho, elarji, trout, khachapuri and mchadi.",
+        "ru": "Виноградник оджалеши, марани, 6 видов вина и чача с закусками. Традиционный мегрельский обед: харчо, эларджи, форель, хачапури и мчади."
+       },
+       "tag": {
+        "ka": "სალხინო",
+        "en": "Salkhino",
+        "ru": "Салхино"
+       },
+       "image": "img/cellar.jpg",
+       "image_position": "50% 50%",
+       "color": "#D4E3F1"
+      }
+     ]
+    }
+   ],
+   "departure": {
+    "label": {
+     "ka": "გამგზავრების დღე",
+     "en": "Departure day",
+     "ru": "День отъезда"
+    },
+    "text": {
+     "ka": "საუზმე სასტუმროში და ტრანსფერი.",
+     "en": "Breakfast at the hotel and transfer.",
+     "ru": "Завтрак в отеле и трансфер."
+    }
+   },
+   "included": [
+    {
+     "ka": "საუზმე, სადილი და საღამოს პიკნიკი",
+     "en": "Breakfast, lunch and an evening picnic",
+     "ru": "Завтрак, обед и вечерний пикник"
+    },
+    {
+     "ka": "ტრანსპორტი და გიდის მომსახურება",
+     "en": "Transport and guide service",
+     "ru": "Транспорт и услуги гида"
+    },
+    {
+     "ka": "შესასვლელი ბილეთები, ნავი, დეგუსტაციები",
+     "en": "Entrance tickets, boat, tastings",
+     "ru": "Входные билеты, лодка, дегустации"
+    },
+    {
+     "ka": "ტრანსფერები",
+     "en": "Transfers",
+     "ru": "Трансферы"
+    }
+   ],
+   "groups": [
+    {
+     "ka": "ტური ტარდება 3, 5, 10 ან 15 სტუმრისგან შემდგარი ჯგუფებისთვის.",
+     "en": "The tour runs for groups of 3, 5, 10 or 15 guests.",
+     "ru": "Тур проводится для групп из 3, 5, 10 или 15 гостей."
+    },
+    {
+     "ka": "გადახდა წარმოებს ადგილზე.",
+     "en": "Payment is made on site.",
+     "ru": "Оплата производится на месте."
+    }
+   ],
+   "schedule_from": 9,
+   "schedule_to": 20,
+   "schedule_legend": {
+    "tour": {
+     "ka": "ტური",
+     "en": "Tour",
+     "ru": "Тур"
+    },
+    "meal": {
+     "ka": "საუზმე / სადილი",
+     "en": "Breakfast / lunch",
+     "ru": "Завтрак / обед"
+    },
+    "highlight": {
+     "ka": "აბაშა / ღვინო",
+     "en": "Abasha / wine",
+     "ru": "Абаша / вино"
+    },
+    "picnic": {
+     "ka": "პიკნიკი",
+     "en": "Picnic",
+     "ru": "Пикник"
+    }
+   },
+   "schedule_intro": {
+    "ka": "გადაატარე კურსორი გრაფიკზე და ნახე, რა ხდება სამივე დღეს ერთსა და იმავე საათზე. ქვემოთ მანძილებია სასტუმროდან.",
+    "en": "Move your cursor over the chart to see what happens on all three days at the same hour. Below are the distances from the hotel.",
+    "ru": "Проведите курсором по графику и посмотрите, что происходит во все три дня в один и тот же час. Ниже — расстояния от отеля."
+   },
+   "schedule_note": {
+    "ka": "საუზმე 9:00-დან, პიკნიკი — 19:00-დან.",
+    "en": "Breakfast from 9:00, picnic from 19:00.",
+    "ru": "Завтрак с 9:00, пикник — с 19:00."
+   },
+   "schedule_aria": {
+    "ka": "სამი დღის განრიგი საათების მიხედვით: დღე 1 გასვლა 09:00, დაბრუნება 15:45; დღე 2 საუზმე 09:00–10:00, სადილი 13:50–15:50, აბაშა 16:00–18:00, დაბრუნება 18:10; დღე 3 საუზმე 09:00–10:00, ღვინო და სადილი 13:45–16:15, დაბრუნება 17:00; ყოველდღე საღამოს პიკნიკი 19:00-დან",
+    "en": "Three-day schedule by the hour: Day 1 departure 09:00, return 15:45; Day 2 breakfast 09:00–10:00, lunch 13:50–15:50, Abasha 16:00–18:00, return 18:10; Day 3 breakfast 09:00–10:00, wine and lunch 13:45–16:15, return 17:00; evening picnic every day from 19:00",
+    "ru": "Трёхдневное расписание по часам: день 1 — выезд 09:00, возвращение 15:45; день 2 — завтрак 09:00–10:00, обед 13:50–15:50, Абаша 16:00–18:00, возвращение 18:10; день 3 — завтрак 09:00–10:00, вино и обед 13:45–16:15, возвращение 17:00; каждый вечер пикник с 19:00"
+   },
+   "distances": [
+    {
+     "km": 1,
+     "name": {
+      "ka": "მარტვილის კანიონი",
+      "en": "Martvili Canyon",
+      "ru": "Мартвильский каньон"
+     }
+    },
+    {
+     "km": 2,
+     "name": {
+      "ka": "აბაშის სადამკვირვებლო ბაქანი",
+      "en": "Abasha viewing platform",
+      "ru": "Смотровая площадка Абаши"
+     }
+    },
+    {
+     "km": 4.5,
+     "name": {
+      "ka": "აბგესის ჩანჩქერი",
+      "en": "Abgesi Waterfall",
+      "ru": "Водопад Абгеси"
+     }
+    },
+    {
+     "km": 7,
+     "name": {
+      "ka": "წაჩხურის ტაძარი და ჩანჩქერი",
+      "en": "Tskhachuri Church and waterfall",
+      "ru": "Храм Цачхури и водопад"
+     }
+    },
+    {
+     "km": 8,
+     "name": {
+      "ka": "კაგუს ჩანჩქერი",
+      "en": "Kagu Waterfall",
+      "ru": "Водопад Каги"
+     }
+    },
+    {
+     "km": 9,
+     "name": {
+      "ka": "სოფელი თალერი",
+      "en": "Taleri village",
+      "ru": "Село Талери"
+     }
+    },
+    {
+     "km": 12,
+     "name": {
+      "ka": "დიდი ჭყონი, ჩაის პლანტაცია",
+      "en": "Didi Chkoni, tea plantation",
+      "ru": "Диди Чкони, чайная плантация"
+     }
+    },
+    {
+     "km": 15,
+     "name": {
+      "ka": "აბედათის ციხე",
+      "en": "Abedati Fortress",
+      "ru": "Крепость Абедати"
+     }
+    },
+    {
+     "km": 15,
+     "name": {
+      "ka": "მარტვილის მონასტერი",
+      "en": "Martvili Monastery",
+      "ru": "Мартвильский монастырь"
+     }
+    },
+    {
+     "km": 15,
+     "name": {
+      "ka": "გურძემი, ყველი",
+      "en": "Gurdzemi, cheese",
+      "ru": "Гурдземи, сыр"
+     }
+    },
+    {
+     "km": 16,
+     "name": {
+      "ka": "დადიანების სასახლე, სალხინო",
+      "en": "Dadiani Palace, Salkhino",
+      "ru": "Дворец Дадиани, Салхино"
+     }
+    }
+   ],
+   "cards_intro": {
+    "ka": "ტურის სამი მხარე — სამი ბარათი.",
+    "en": "Three sides of the tour — three cards.",
+    "ru": "Три стороны тура — три открытки."
+   },
+   "cards": [
+    {
+     "title": {
+      "ka": "ისტორია",
+      "en": "History",
+      "ru": "История"
+     },
+     "text": {
+      "ka": "აბედათის ციხე, მარტვილის მონასტერი, სალხინოს დადიანების სასახლე და წაჩხურის ტაძარი. პირველი დღე სამეგრელოს მთავართა მემკვიდრეობას ეძღვნება.",
+      "en": "Abedati Fortress, Martvili Monastery, the Dadiani Palace in Salkhino and Tskhachuri Church. The first day is devoted to the heritage of the Princes of Samegrelo.",
+      "ru": "Крепость Абедати, Мартвильский монастырь, дворец Дадиани в Салхино и храм Цачхури. Первый день посвящён наследию правителей Самегрело."
+     },
+     "from": {
+      "ka": "დღე 1",
+      "en": "Day 1",
+      "ru": "День 1"
+     },
+     "color": "#3F82C4"
+    },
+    {
+     "title": {
+      "ka": "ბუნება",
+      "en": "Nature",
+      "ru": "Природа"
+     },
+     "text": {
+      "ka": "აბგესისა და კაგუს ჩანჩქერები, მარტვილის კანიონი ნავით და აბაშის ნაპირი ბანაობისთვის.",
+      "en": "The Abgesi and Kagu waterfalls, Martvili Canyon by boat, and the Abasha riverbank.",
+      "ru": "Водопады Абгеси и Каги, Мартвильский каньон на лодке и берег реки Абаша."
+     },
+     "from": {
+      "ka": "დღე 2",
+      "en": "Day 2",
+      "ru": "День 2"
+     },
+     "color": "#FFF004"
+    },
+    {
+     "title": {
+      "ka": "გემო",
+      "en": "Taste",
+      "ru": "Вкус"
+     },
+     "text": {
+      "ka": "ყველის მასტერკლასი გურძემში, ჩაი დიდ ჭყონში და ღვინო სალხინოს მარანში — მეგრული სადილით.",
+      "en": "A cheese masterclass in Gurdzemi, tea in Didi Chkoni and wine in the Salkhino cellar — with a Megrelian lunch.",
+      "ru": "Мастер-класс по сыру в Гурдземи, чай в Диди Чкони и вино в марани Салхино — с мегрельским обедом."
+     },
+     "from": {
+      "ka": "დღე 3",
+      "en": "Day 3",
+      "ru": "День 3"
+     },
+     "color": "#FFC400"
+    }
+   ],
+   "cards_heading": [
+    {
+     "ka": "ისტორია, ბუნება",
+     "en": "History, nature",
+     "ru": "История, природа"
+    },
+    {
+     "ka": "და გემო.",
+     "en": "and taste.",
+     "ru": "и вкус."
+    }
+   ]
+  }
+ ]
+}

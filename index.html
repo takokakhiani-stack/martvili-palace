@@ -1002,6 +1002,11 @@ html[data-theme=dark] .pillb:not(.yel)::before{background:var(--yel)}
 html[data-theme=dark] .pillb:not(.yel):hover{color:#111}
 html[data-theme=dark] .sunbtn:hover{color:var(--yel)}
 .trf-t mark{background:var(--yel);color:#111;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* home page: switch between featured tours */
+.tsw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(22px,3vw,36px)}
+.tsw button{padding:11px 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,transform .3s var(--ease)}
+.tsw button:hover{transform:translateY(-2px)}
+.tsw button.on{background:var(--yel)!important;color:#111!important;border-color:var(--yel)}
 </style></head><body><script>(function(){
 var p=document.createElement('div');p.className='pt';p.innerHTML='<img src="img/tree.png" alt="" decoding="sync"><span>Martvili Palace</span>';document.body.appendChild(p);
 /* arriving from another page: stay covered until the new page is ready, then lift */
@@ -1123,17 +1128,18 @@ if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAtt
 <!-- TOUR -->
 <section class="sec" id="tour" style="padding-top:20px" aria-labelledby="tTtl">
   <div class="wrap">
+    <div class="tsw" id="tSw" role="group" aria-label="ტურები" hidden></div>
     <div class="tour-h">
-      <h2 class="hd" id="tTtl"><span class="ln"><span>სამდღიანი ტური</span></span><span class="ln b"><span>მარტვილში.</span></span></h2>
+      <h2 class="hd" id="tTtl"><span class="ln"><span id="tHd1">&#8203;</span></span><span class="ln b"><span id="tHd2">&#8203;</span></span></h2>
       <div>
-        <p class="lead fu">ექსკლუზიური ეთნო-გასტრონომიული, ისტორიული და ბუნებრივი მოგზაურობა: დადიანების სასახლეები, კანიონები, ჩანჩქერები, ყველი, ჩაი და ღვინო.</p>
-        <div class="dnav fu"><a class="glass" href="#day1">დღე 1</a><a class="glass" href="#day2">დღე 2</a><a class="glass" href="#day3">დღე 3</a></div>
+        <p class="lead fu" id="tLead"></p>
+        <div class="dnav fu" id="tDnav"></div>
       </div>
     </div>
     <div id="days"></div>
-    <div class="panel glass" style="padding:28px 32px;margin-top:6px">
-      <div class="dd mono" style="font-size:12.5px;color:var(--soft)">გამგზავრების დღე</div>
-      <p class="big" style="font-size:clamp(1.3rem,2.2vw,1.9rem);margin-top:6px">საუზმე სასტუმროში და ტრანსფერი.</p>
+    <div class="panel glass" id="tDep" style="padding:28px 32px;margin-top:6px">
+      <div class="dd mono" style="font-size:12.5px;color:var(--soft)" id="tDepL"></div>
+      <p class="big" style="font-size:clamp(1.3rem,2.2vw,1.9rem);margin-top:6px" id="tDepT"></p>
     </div>
     
   </div>
@@ -1145,7 +1151,7 @@ if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAtt
   <div class="wrap chart-g" id="chartG">
     <div>
       <h2 class="hd" id="cTtl"><span class="ln"><span>ტურის გრაფიკი</span></span><span class="ln b"><span>საათების მიხედვით.</span></span></h2>
-      <p class="lead fu" style="margin-top:22px">გადაატარე კურსორი გრაფიკზე და ნახე, რა ხდება სამივე დღეს ერთსა და იმავე საათზე. ქვემოთ მანძილებია სასტუმროდან.</p>
+      <p class="lead fu" id="tChartLead" style="margin-top:22px">გადაატარე კურსორი გრაფიკზე და ნახე, რა ხდება სამივე დღეს ერთსა და იმავე საათზე. ქვემოთ მანძილებია სასტუმროდან.</p>
       <div class="dist" id="dist"></div>
     </div>
     <div>
@@ -1153,9 +1159,9 @@ if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAtt
         <h3>ტურის დღეები და საათები</h3>
         <div class="rd"><span class="at mono" id="cAt" style="font-family:var(--disp)">10:00</span><span style="color:var(--soft);font-size:14px" id="cAtL">საათზე</span></div>
         <div class="ro" id="cRo"></div>
-        <svg class="csvg" id="csvg" viewBox="0 0 760 330" role="img" aria-label="სამი დღის განრიგი საათების მიხედვით: დღე 1 გასვლა 09:00, დაბრუნება 15:45; დღე 2 საუზმე 09:00–10:00, სადილი 13:50–15:50, აბაშა 16:00–18:00, დაბრუნება 18:10; დღე 3 საუზმე 09:00–10:00, ღვინო და სადილი 13:45–16:15, დაბრუნება 17:00; ყოველდღე საღამოს პიკნიკი 19:00-დან"></svg>
-        <div class="cleg"><span><i style="background:rgba(63,130,196,.28)"></i>ტური</span><span><i style="background:#FFF004"></i>საუზმე / სადილი</span><span><i style="background:#3F82C4"></i>აბაშა / ღვინო</span><span><i style="background:transparent;border:1.5px dashed #FFC400"></i>პიკნიკი</span></div>
-        <p class="hnote">საუზმე 9:00-დან, პიკნიკი — 19:00-დან.</p>
+        <svg class="csvg" id="csvg" viewBox="0 0 760 330" role="img"></svg>
+        <div class="cleg" id="tLeg"></div>
+        <p class="hnote" id="tNote"></p>
       </div>
     </div>
   </div>
@@ -1164,8 +1170,8 @@ if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAtt
 <!-- LETTERS -->
 <section class="sec" id="letters" style="padding-top:20px" aria-labelledby="lTtl">
   <div class="wrap">
-    <h2 class="hd" id="lTtl"><span class="ln"><span>ისტორია, ბუნება</span></span><span class="ln b"><span>და გემო.</span></span></h2>
-    <p class="lead fu" style="margin-top:22px">ტურის სამი მხარე — სამი ბარათი.</p>
+    <h2 class="hd" id="lTtl"><span class="ln"><span id="tLh1">ისტორია, ბუნება</span></span><span class="ln b"><span id="tLh2">და გემო.</span></span></h2>
+    <p class="lead fu" style="margin-top:22px" id="tCardsLead"></p>
     <div class="letters" id="ltrs"></div>
   </div>
 </section>
@@ -1825,43 +1831,60 @@ function sendCard(r,nm,ph,done){
 /* ---------- tour days ---------- */
 var CHEESE='<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M8 62 70 24l18 18v30a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#FFF004" stroke="#245B94" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 62 70 24l18 18z" fill="#FFE98A" stroke="#245B94" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="68" r="5" fill="#fff" stroke="#245B94" stroke-width="2"/><circle cx="58" cy="62" r="4" fill="#fff" stroke="#245B94" stroke-width="2"/><circle cx="72" cy="74" r="3" fill="#fff" stroke="#245B94" stroke-width="2"/></svg>';
 var TEA='<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 84C22 70 18 40 48 12c30 28 26 58 0 72z" fill="#E4EDF6" stroke="#245B94" stroke-width="2.4" stroke-linejoin="round"/><path d="M48 18v66M48 40 34 30M48 54 32 44M48 40l14-10M48 54l16-10" stroke="#245B94" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="72" cy="22" r="9" fill="#FFF004"/></svg>';
-var DAYS=[
- {id:'day1',n:'01',head:'დადიანების <em>მემკვიდრეობა</em>',meta:'გასვლა 09:00 · დაბრუნება სასტუმროში 15:45',foot:'19:00-დან — საღამოს პიკნიკი',ends:['09:00 გასვლა','15:45 დაბრუნება'],
-  bg:['#DCE8F4','#E3EEF8','#FFF0A6','#D6E6F5','#C9DDF0'],
-  st:[
-   {t:'აბედათის ციხე',m:'15 კმ · ≈25 წთ გზაში · დათვალიერება 30 წთ',d:'IV–VI სს. ეგრისის სამეფოს (კოლხეთი) საყრდენი, რომელიც აბაშის ველს იცავდა.',img:'monast',pos:'30% 50%',tag:'აბედათი'},
-   {t:'მარტვილის მონასტერი',m:'15 კმ · ≈25 წთ · დათვალიერება 30 წთ',d:'VII ს. აქ გაიზარდა დიდი მეფე დავით აღმაშენებელი.',img:'monast',pos:'70% 50%',tag:'მონასტერი'},
-   {t:'დადიანების სასახლე, სალხინო',m:'16 კმ · ≈30 წთ · დათვალიერება 30 წთ',d:'სამეგრელოს მთავრების საზაფხულო რეზიდენცია და მარანი ასწლოვანი ქვევრებით.',img:'dadiani',pos:'50% 50%',tag:'სალხინო'},
-   {t:'წაჩხურის ტაძარი და ჩანჩქერი',m:'7 კმ · ≈15 წთ · დათვალიერება 1 საათი',d:'წმინდა მთავარანგელოზთა ტაძარი (VII ს.); ჩანჩქერი ტაძრიდან 300 მეტრშია.',img:'fall',pos:'50% 50%',tag:'წაჩხური'},
-   {t:'სადილი „ტერასა ტალერი“',m:'სოფელი თალერი · 9 კმ · ≈15 წთ',d:'დღის კულმინაცია — ტრადიციული სადილი ტერასაზე.',img:'rest',pos:'50% 50%',tag:'თალერი'}]},
- {id:'day2',n:'02',head:'ჩანჩქერები <em>და კანიონები</em>',meta:'საუზმე 09:00–10:00 · გასვლა 10:00 · დაბრუნება 18:10',foot:'19:00-დან — საღამოს პიკნიკი',ends:['10:00 გასვლა','18:10 დაბრუნება'],
-  bg:['#DAEAF3','#CFE6F0','#E0EEF6','#FFEFA0','#C7DCEE'],
-  st:[
-   {t:'აბგესის ჩანჩქერი',m:'4,5 კმ · ≈10 წთ · დათვალიერება 40 წთ',d:'ენერგიული დასაწყისი დღისთვის — მარტვილიდან რამდენიმე წუთში.',img:'d2',pos:'50% 50%',tag:'აბგესი'},
-   {t:'მარტვილის კანიონი',m:'1 კმ · ≈5 წთ · დათვალიერება ≈1,5 საათი',d:'ნავი (ამინდის მიხედვით) და ფეხით ბილიკები. ბილეთი, ნავი და გიდი ტურში შედის.',img:'kayak',pos:'50% 50%',tag:'კანიონი'},
-   {t:'კაგუს ჩანჩქერი',m:'8 კმ · ≈15 წთ · დათვალიერება 30 წთ',d:'კლდეებზე ჩამომდინარე ჩანჩქერი, რბილი ხავსით დაფარული ქანებით.',img:'moss',pos:'50% 40%',tag:'კაგუ'},
-   {t:'სადილი რესტორან „ლებაჩეში“',m:'13:50 – 15:50',d:'მშვიდი, უჩქარი სადილი მდინარე აბაშის ნაპირას.',img:'rest',pos:'50% 50%',tag:'ლებაჩე'},
-   {t:'აბაშა: პანორამები და დასვენება',m:'2 კმ · ≈10 წთ · 16:00 – 18:00',d:'მშვიდი დასვენება მდინარე აბაშის ნაპირას.',img:'d4',pos:'50% 50%',tag:'აბაშა'}]},
- {id:'day3',n:'03',head:'ყველი, ჩაი <em>და ღვინო</em>',meta:'საუზმე 09:00–10:00 · გასვლა 10:00 · დაბრუნება 17:00',foot:'19:00-დან — საღამოს პიკნიკი',ends:['10:00 გასვლა','17:00 დაბრუნება'],
-  bg:['#E3ECF4','#FFF0A6','#D4E3F1'],
-  st:[
-   {t:'გურძემი — ყველი',m:'15 კმ · ≈25 წთ სასტუმროდან',d:'მოწველისა და ყველის დამზადების მასტერკლასი; ყველისა და რძის პროდუქტების დეგუსტაცია: სულგუნი, შებოლილი სულგუნი, დაძველებული ყველი, გაუდა, ნადუღი, მაწონი.',img:'cheese',pos:'50% 50%',tag:'გურძემი'},
-   {t:'დიდი ჭყონი — ჩაი',m:'12 კმ სასტუმროდან · 10 წთ გურძემიდან',d:'ჩაის პლანტაცია, ფაბრიკა და 7 სახეობის ჩაის დეგუსტაცია.',img:'tea',pos:'45% 50%',tag:'დიდი ჭყონი'},
-   {t:'სალხინო — ღვინო და სადილი',m:'13:45 – 16:15',d:'ოჯალეშის ვენახი, მარანი, 6 სახეობის ღვინო და ჭაჭა წასახემსებლით. ტრადიციული მეგრული სადილი: ხარჩო, ელარჯი, კალმახი, ხაჭაპური და მჭადი.',img:'cellar',pos:'50% 50%',tag:'სალხინო'}]}
-];
+/* ---------- tour template: everything below comes from one record of data/tours.json ---------- */
 var panels=[];
-(function(){
-  var host=$('#days');if(!host)return;
-  DAYS.forEach(function(D){
-    var n=D.st.length,el=document.createElement('article');el.className='panel';el.id=D.id;
-    el.innerHTML='<div class="pbg">'+D.bg.map(function(c,i){return '<i class="'+(i?'':'on')+'" style="background:'+c+'"></i>'}).join('')+'</div>'
-    +'<div class="pgrid"><div><div class="dh"><span class="dd">დღე '+D.n+' · '+D.meta+'</span><h3>'+D.head+'</h3><p>'+D.foot+'</p></div>'
+function mpTours(){return window.__mpT||(window.__mpT=fetch('data/tours.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}))}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function L(o){if(!o)return {ka:''};return typeof o==='string'?{ka:o}:o}
+function cl(){var l=window.mpLang?window.mpLang():'ka';return l}
+function tx(o){o=L(o);return o[cl()]||o.ka||o.en||''}
+/* one text in three languages: Georgian in the page, EN/RU picked up by the site's language switch */
+function t(o,tag,cls){o=L(o);tag=tag||'span';return '<'+tag+(cls?' class="'+cls+'"':'')+(o.en?' data-en="'+esc(o.en)+'"':'')+(o.ru?' data-ru="'+esc(o.ru)+'"':'')+'>'+esc(o.ka||o.en||'')+'</'+tag+'>'}
+/* *word* marks the highlighted part of a title */
+function tem(o){o=L(o);var k=(o.ka||'').split('*'),e=(o.en||'').split('*'),r=(o.ru||'').split('*');
+  if((o.en&&e.length!==k.length)||(o.ru&&r.length!==k.length))return t({ka:k.join(''),en:e.join(''),ru:r.join('')});
+  return k.map(function(seg,i){var h=t({ka:seg,en:e[i],ru:r[i]});return i%2?'<em>'+h+'</em>':h}).join('')}
+function fill(id,o){var e=document.getElementById(id);if(e)e.innerHTML=t(o)}
+function dayW(i){return '<span data-en="Day '+i+'" data-ru="День '+i+'">დღე '+i+'</span>'}
+var TGEN=0,TTICKS=[],TCUR=null,TALTS=[],TDIO=null;
+function tTick(f){TTICKS.push(f);ticks.push(f)}
+addEventListener('mp-lang',function(){if(!TCUR)return;if(TCUR.page)document.title=tx(TCUR.TR.title)+' — Martvili Palace Hotel';TALTS.forEach(function(a){a[0].alt=tx(a[1])});if(TCUR.setV)TCUR.setV()});
+var PALETTE=['#DCE8F4','#E3EEF8','#FFF0A6','#D6E6F5','#C9DDF0'];
+
+function renderTour(TR,page){
+  /* clear a previously shown tour (home page switcher) */
+  TTICKS.forEach(function(f){var k=ticks.indexOf(f);if(k>=0)ticks.splice(k,1)});TTICKS=[];panels=[];TALTS=[];if(TDIO){TDIO.disconnect();TDIO=null}
+  TCUR={TR:TR,page:page};
+  ['tReel','tDep','chart','letters','tNote','dist'].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=false});
+  var days=TR.days||[];
+  if(page)document.title=tx(TR.title)+' — Martvili Palace Hotel';
+  fill('tH1',TR.title);
+  /* video: one file per language */
+  var v=$('#tVid'),vs=TR.video||{};
+  if(v&&vs.src){v.poster=vs.poster||'';v.setAttribute('aria-label',tx(vs.label));
+    var setV=function(){var u=tx(vs.src);if(u&&v.getAttribute('src')!==u){v.setAttribute('src',u);v.load()}};setV();TCUR.setV=setV;
+    fill('tVtag',vs.tag);fill('tVh',vs.heading);fill('tVp',vs.text);
+  }else if($('#tReel'))$('#tReel').hidden=true;
+  var hd=TR.heading||[];fill('tHd1',hd[0]);fill('tHd2',hd[1]);fill('tLead',TR.intro);
+  if($('#tDnav'))$('#tDnav').innerHTML=days.map(function(d,i){return '<a class="glass" href="#day'+(i+1)+'">'+dayW(i+1)+'</a>'}).join('');
+  if(TR.departure){fill('tDepL',TR.departure.label);fill('tDepT',TR.departure.text)}else if($('#tDep'))$('#tDep').hidden=true;
+  if($('#tInc'))$('#tInc').innerHTML=(TR.included||[]).map(function(x){return t(x,'li')}).join('');
+  if($('#tGrp'))$('#tGrp').innerHTML=(TR.groups||[]).map(function(x,i){return '<p'+(i?' style="margin-top:10px"':'')+'>'+t(x)+'</p>'}).join('');
+
+  /* ---------- days: sun arc, stops, photos ---------- */
+  var host=$('#days'),alts=TALTS;host.innerHTML='';
+  days.forEach(function(D,di){
+    var st=D.stops||[],n=st.length;if(!n)return;
+    var el=document.createElement('article');el.className='panel';el.id='day'+(di+1);
+    el.innerHTML='<div class="pbg">'+st.map(function(s,i){return '<i class="'+(i?'':'on')+'" style="background:'+esc(s.color||PALETTE[i%PALETTE.length])+'"></i>'}).join('')+'</div>'
+    +'<div class="pgrid"><div><div class="dh"><span class="dd">'+dayW(pad2(di+1))+' · '+t(D.info)+'</span><h3>'+tem(D.title)+'</h3>'+(D.note?t(D.note,'p'):'')+'</div>'
     +'<div class="spath"><svg viewBox="0 0 600 230" aria-hidden="true"><line x1="10" y1="200" x2="590" y2="200" stroke="#3F82C4" stroke-width="1.5"/><path d="M30 200A270 170 0 0 1 570 200" fill="none" stroke="#3F82C4" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><path class="solid" pathLength="1" d="M30 200A270 170 0 0 1 570 200" fill="none" stroke="#3F82C4" stroke-width="2.4" stroke-dasharray="0 1" stroke-linecap="round"/>'
-      +D.st.map(function(s,i){var t=(i+.5)/n,x=300-270*Math.cos(Math.PI*t),y=200-170*Math.sin(Math.PI*t);return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="#fff" stroke="#3F82C4" stroke-width="1.5"/>'}).join('')+'</svg><div class="sunp"></div><div class="sunl"></div></div>'
-    +'<div class="ends"><span>'+D.ends[0]+'</span><span>'+D.ends[1]+'</span></div>'
-    +'<div class="moms" style="margin-top:22px">'+D.st.map(function(s,i){return '<div class="mom'+(i?'':' on')+'"><button type="button" aria-expanded="'+(i===0)+'"><span class="k">'+pad2(i+1)+'</span><span class="t">'+s.t+'<span class="m">'+s.m+'</span></span></button><div class="b"><div><p>'+s.d+'</p></div></div></div>'}).join('')+'</div></div>'
-    +'<div class="dphoto"><div class="sticky">'+D.st.map(function(s){return '<div class="im">'+(s.ph?'<div class="ph2">'+s.ph+'<span>ფოტო დაემატება</span></div>':'<img src="img/'+s.img+'.jpg" alt="'+s.t+'" loading="lazy" style="object-position:'+s.pos+'">')+'</div>'}).join('')+'<span class="tag glass"></span></div></div></div>';
+      +st.map(function(s,i){var q=(i+.5)/n,x=300-270*Math.cos(Math.PI*q),y=200-170*Math.sin(Math.PI*q);return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="#fff" stroke="#3F82C4" stroke-width="1.5"/>'}).join('')+'</svg><div class="sunp"></div><div class="sunl"></div></div>'
+    +'<div class="ends">'+t(D.start)+t(D.end)+'</div>'
+    +'<div class="moms" style="margin-top:22px">'+st.map(function(s,i){return '<div class="mom'+(i?'':' on')+'"><button type="button" aria-expanded="'+(i===0)+'"><span class="k">'+pad2(i+1)+'</span><span class="t">'+t(s.title)+'<span class="m">'+t(s.info)+'</span></span></button><div class="b"><div>'+t(s.text,'p')+'</div></div></div>'}).join('')+'</div></div>'
+    +'<div class="dphoto"><div class="sticky">'+st.map(function(s){return '<div class="im">'+(s.image?'<img src="'+esc(s.image)+'" alt="'+esc(L(s.title).ka)+'" loading="lazy" style="object-position:'+esc(s.image_position||'50% 50%')+'">':'<div class="ph2"><span>ფოტო დაემატება</span></div>')+'</div>'}).join('')+'<span class="tag glass"></span></div></div></div>';
     host.appendChild(el);
+    $$('.sticky img',el).forEach(function(im,k){alts.push([im,st.filter(function(s){return s.image})[k].title])});
     var P={D:D,el:el,n:n,idx:-1,lock:-1,sp:new Spring(.5/n,60,18,1),sunp:$('.sunp',el),sunl:$('.sunl',el),solid:$('.solid',el),moms:$$('.mom',el),bgs:$$('.pbg i',el),ims:$$('.sticky .im',el),tag:$('.tag',el),spath:$('.spath',el),z:1,vis:false,first:true};
     P.sp.t=P.sp.v=.5/n;panels.push(P);
     new IntersectionObserver(function(es){P.vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(el);
@@ -1883,20 +1906,21 @@ var panels=[];
     el.style.boxShadow='0 0 0 10px rgba('+rgb+',.25),0 0 40px 12px rgba('+rgb+',.5)';
   }
   function sunPos(P,t){sunTint(P.sunp,t);var x=300-270*Math.cos(Math.PI*t),y=200-170*Math.sin(Math.PI*t);P.sunp.style.left=(x/600*100)+'%';P.sunp.style.top=(y/230*100)+'%';P.sunl.style.left=(x/600*100)+'%';P.sunl.style.top=(y/230*100)+'%';P.solid.setAttribute('stroke-dasharray',clamp(t,0,1)+' 1')}
+  function setTag(P,i){var o=L(P.D.stops[i].tag),g=P.tag;['en','ru'].forEach(function(k){if(o[k])g.setAttribute('data-'+k,o[k]);else g.removeAttribute('data-'+k)});g.textContent=o.ka||''}
   function setActive(P,i,init){
-    if(P.idx===i)return;var old=P.idx;P.idx=i;
+    if(P.idx===i)return;P.idx=i;
     P.moms.forEach(function(m,k){m.classList.toggle('on',k===i);m.firstChild.setAttribute('aria-expanded',k===i)});
     P.bgs.forEach(function(b,k){b.classList.toggle('on',k===i)});
     P.sp.t=(i+.5)/P.n;
     P.sunl.textContent=pad2(i+1)+' / '+pad2(P.n);
-    P.tag.textContent=P.D.st[i].tag;
+    setTag(P,i);
     var im=P.ims[i];P.z++;im.style.zIndex=P.z;
     if(init||RM){im.style.clipPath='circle(150% at 50% 0%)';return}
     im.animate([{clipPath:'circle(0% at 50% 0%)'},{clipPath:'circle(150% at 50% 0%)'}],{duration:1100,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
     var ii=im.firstElementChild;if(ii)ii.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:1400,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   panels.forEach(function(P){sunPos(P,P.sp.v);P.sunl.textContent='01 / '+pad2(P.n)});
-  ticks.push(function(dt){
+  tTick(function(dt){
     var vh=innerHeight;
     panels.forEach(function(P){
       if(!P.vis)return;
@@ -1905,69 +1929,83 @@ var panels=[];
       P.sp.step(dt);sunPos(P,P.sp.v);
     });
   });
-  // fix initial images visibility: only first image shown
   panels.forEach(function(P){P.ims.forEach(function(im,k){if(k!==0)im.style.clipPath='circle(0% at 50% 0%)'})});
-})();
 
-/* ---------- chart ---------- */
-(function(){
-  if(!$('#csvg'))return;
-  var X0=70,X1=740,H0=9,H1=20,LY=[78,158,238],LH=34,AX=292;
-  function xo(h){return X0+(h-H0)/(H1-H0)*(X1-X0)}
-  function tm(h){var m=Math.round(h*12)*5;return pad2(Math.floor(m/60))+':'+pad2(m%60)}
-  var B=[
-   [{a:9,b:15.75,k:'tr',l:'ტური',w:'ტური: აბედათი, მონასტერი, სალხინო, წაჩხური, თალერი'},{a:19,b:20,k:'pic',l:'პიკნიკი',w:'საღამოს პიკნიკი'}],
-   [{a:9,b:10,k:'meal',l:'საუზმე',w:'საუზმე სასტუმროში'},{a:10,b:13.83,k:'tr',l:'ტური',w:'აბგესი · კანიონი · კაგუ'},{a:13.83,b:15.83,k:'meal',l:'სადილი',w:'სადილი „ლებაჩეში“'},{a:16,b:18,k:'hl',l:'აბაშა',w:'აბაშა — პანორამები და დასვენება'},{a:18,b:18.17,k:'tr',l:'',w:'გზა სასტუმრომდე'},{a:19,b:20,k:'pic',l:'პიკნიკი',w:'საღამოს პიკნიკი'}],
-   [{a:9,b:10,k:'meal',l:'საუზმე',w:'საუზმე სასტუმროში'},{a:10,b:13.75,k:'tr',l:'ტური',w:'გურძემი · დიდი ჭყონი'},{a:13.75,b:16.25,k:'hl',l:'ღვინო და სადილი',w:'სალხინო — ღვინო და სადილი'},{a:16.25,b:17,k:'tr',l:'',w:'გზა სასტუმრომდე'},{a:19,b:20,k:'pic',l:'პიკნიკი',w:'საღამოს პიკნიკი'}]
-  ];
-  var FILL={tr:'rgba(63,130,196,.28)',meal:'#FFF004',hl:'#3F82C4',pic:'rgba(255,196,0,.12)'};
-  var s='<defs><clipPath id="cc"><rect x="0" y="0" width="760" height="330"/></clipPath></defs>';
-  for(var h=H0;h<=H1;h++){s+='<line x1="'+xo(h)+'" y1="40" x2="'+xo(h)+'" y2="'+AX+'" stroke="rgba(15,27,45,.08)"/><text x="'+xo(h)+'" y="'+(AX+22)+'" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="#4B586B">'+pad2(h)+'</text>'}
-  s+='<g class="clip">';
-  LY.forEach(function(y,i){
-    s+='<text x="0" y="'+(y+4)+'" font-family="Noto Sans Georgian,sans-serif" font-size="12.5" font-weight="600" fill="#0F1B2D">დღე '+(i+1)+'</text><line x1="'+X0+'" y1="'+(y+LH/2+8)+'" x2="'+X1+'" y2="'+(y+LH/2+8)+'" stroke="rgba(15,27,45,.12)"/>';
-    B[i].forEach(function(b){
-      var x=xo(b.a),w=Math.max(4,xo(b.b)-xo(b.a)),dash=b.k==='pic'?' stroke="#FFC400" stroke-width="1.6" stroke-dasharray="5 4"':'';
-      s+='<rect x="'+x+'" y="'+(y-LH/2+8)+'" width="'+w+'" height="'+LH+'" rx="10" fill="'+FILL[b.k]+'"'+dash+'/>';
-      if(b.l&&w>46)s+='<text x="'+(x+w/2)+'" y="'+(y+13)+'" text-anchor="middle" font-family="Noto Sans Georgian,sans-serif" font-size="11" font-weight="600" fill="'+(b.k==='hl'?'#fff':'#0F1B2D')+'">'+b.l+'</text>';
+  /* ---------- chart: one lane per day ---------- */
+  (function(){
+    var old=$('#csvg');if(!old)return;var svg=old.cloneNode(false);old.parentNode.replaceChild(svg,old);
+    var B=days.map(function(d){return d.schedule||[]});
+    if(!B.some(function(b){return b.length})){$('#chart').hidden=true;return}
+    var H0=TR.schedule_from||9,H1=TR.schedule_to||20,X0=70,X1=740,LH=34,LY=B.map(function(b,i){return 78+80*i}),AX=LY[LY.length-1]+54,VH=AX+38;
+    svg.setAttribute('viewBox','0 0 760 '+VH);svg.setAttribute('aria-label',tx(TR.schedule_aria)||tx(TR.title));
+    function xo(h){return X0+(h-H0)/(H1-H0)*(X1-X0)}
+    function tm(h){var m=Math.round(h*12)*5;return pad2(Math.floor(m/60))+':'+pad2(m%60)}
+    var FILL={tour:'rgba(63,130,196,.28)',meal:'#FFF004',highlight:'#3F82C4',picnic:'rgba(255,196,0,.12)'};
+    var s='';
+    for(var h=H0;h<=H1;h++){s+='<line x1="'+xo(h)+'" y1="40" x2="'+xo(h)+'" y2="'+AX+'" stroke="rgba(15,27,45,.08)"/><text x="'+xo(h)+'" y="'+(AX+22)+'" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="#4B586B">'+pad2(h)+'</text>'}
+    s+='<g class="clip">';
+    LY.forEach(function(y,i){
+      s+='<text x="0" y="'+(y+4)+'" font-family="Noto Sans Georgian,sans-serif" font-size="12.5" font-weight="600" fill="#0F1B2D">დღე '+(i+1)+'</text><line x1="'+X0+'" y1="'+(y+LH/2+8)+'" x2="'+X1+'" y2="'+(y+LH/2+8)+'" stroke="rgba(15,27,45,.12)"/>';
+      B[i].forEach(function(b){
+        var x=xo(b.from),w=Math.max(4,xo(b.to)-xo(b.from)),dash=b.type==='picnic'?' stroke="#FFC400" stroke-width="1.6" stroke-dasharray="5 4"':'';
+        s+='<rect x="'+x+'" y="'+(y-LH/2+8)+'" width="'+w+'" height="'+LH+'" rx="10" fill="'+(FILL[b.type]||FILL.tour)+'"'+dash+'/>';
+        if(b.label&&w>46)s+=t(b.label,'text').replace('<text','<text x="'+(x+w/2)+'" y="'+(y+13)+'" text-anchor="middle" font-family="Noto Sans Georgian,sans-serif" font-size="11" font-weight="600" fill="'+(b.type==='highlight'?'#fff':'#0F1B2D')+'"');
+      });
     });
-  });
-  s+='</g><line id="cl" x1="0" y1="34" x2="0" y2="'+AX+'" stroke="#0F1B2D" stroke-width="1.2" stroke-dasharray="4 4"/>';
-  LY.forEach(function(y,i){s+='<circle class="cd" cx="0" cy="'+(y+8)+'" r="8" fill="#FFF004" stroke="#0F1B2D" stroke-width="1.5"/>'});
-  var svg=$('#csvg');svg.innerHTML=s;
-  var cl=$('#cl'),cds=$$('.cd',svg),sp=new Spring(11,260,30,1),hover=false,tgtDefault=11;sp.t=11;
-  function what(i,h){var bl=B[i],r=null;bl.forEach(function(b){if(h>=b.a&&h<b.b)r=b.w});if(r)return r;if(h<9)return 'დილა სასტუმროში';if(h>=20)return 'საღამო';if(i===0&&h>=15.75||i===1&&h>=18.17||i===2&&h>=17)return 'სასტუმროში';return 'გზაში'}
-  var lastRo='';
-  function render(h){
-    var x=xo(h);cl.setAttribute('x1',x);cl.setAttribute('x2',x);cds.forEach(function(c){c.setAttribute('cx',x)});
-    var t=tm(h);$('#cAt').textContent=t;
-    var html='';for(var i=0;i<3;i++)html+='<div><b>დღე '+(i+1)+'</b><span>'+what(i,h)+'</span></div>';
-    if(html!==lastRo){$('#cRo').innerHTML=html;lastRo=html}
-  }
-  function set(e){var r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*760;sp.t=clamp(H0+(vx-X0)/(X1-X0)*(H1-H0),H0,H1);hover=true}
-  svg.addEventListener('pointermove',set);svg.addEventListener('pointerdown',set);
-  svg.addEventListener('pointerleave',function(){hover=false;sp.t=tgtDefault});
-  if(RM){render(tgtDefault);return}
-  var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(svg);
-  ticks.push(function(dt){if(!vis)return;sp.step(dt);render(sp.v)});
-  /* distances */
-  var D=[[1,'მარტვილის კანიონი'],[2,'აბაშის სადამკვირვებლო ბაქანი'],[4.5,'აბგესის ჩანჩქერი'],[7,'წაჩხურის ტაძარი და ჩანჩქერი'],[8,'კაგუს ჩანჩქერი'],[9,'სოფელი თალერი'],[12,'დიდი ჭყონი, ჩაის პლანტაცია'],[15,'აბედათის ციხე'],[15,'მარტვილის მონასტერი'],[15,'გურძემი, ყველი'],[16,'დადიანების სასახლე, სალხინო']];
-  $('#dist').innerHTML=D.map(function(d,i){return '<div class="dr"><span class="km" data-n="'+d[0]+'">'+d[0]+' კმ</span><span class="nm"><i class="bar2" style="--w:'+(d[0]/16).toFixed(3)+';transition-delay:'+(i*.07).toFixed(2)+'s"></i>'+d[1]+'</span></div>'}).join('');
-  var di=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;di.disconnect();$$('#dist .km').forEach(function(k){var n=parseFloat(k.dataset.n),t0=performance.now();(function f(t){var p=clamp((t-t0)/1400,0,1),v=n*(1-Math.pow(1-p,3));k.textContent=(n%1?v.toFixed(1):Math.round(v))+' კმ';if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.3});di.observe($('#dist'));
-})();
-(function(){ /* static distances when reduced motion */
-  if(!RM||!$('#dist'))return;var D=[[1,'მარტვილის კანიონი'],[2,'აბაშის სადამკვირვებლო ბაქანი'],[4.5,'აბგესის ჩანჩქერი'],[7,'წაჩხურის ტაძარი და ჩანჩქერი'],[8,'კაგუს ჩანჩქერი'],[9,'სოფელი თალერი'],[12,'დიდი ჭყონი, ჩაის პლანტაცია'],[15,'აბედათის ციხე'],[15,'მარტვილის მონასტერი'],[15,'გურძემი, ყველი'],[16,'დადიანების სასახლე, სალხინო']];
-  $('#dist').innerHTML=D.map(function(d){return '<div class="dr"><span class="km">'+d[0]+' კმ</span><span class="nm"><i class="bar2" style="--w:'+(d[0]/16).toFixed(3)+'"></i>'+d[1]+'</span></div>'}).join('');
-})();
+    s+='</g><line id="cl" x1="0" y1="34" x2="0" y2="'+AX+'" stroke="#0F1B2D" stroke-width="1.2" stroke-dasharray="4 4"/>';
+    LY.forEach(function(y){s+='<circle class="cd" cx="0" cy="'+(y+8)+'" r="8" fill="#FFF004" stroke="#0F1B2D" stroke-width="1.5"/>'});
+    svg.innerHTML=s;
+    var leg=TR.schedule_legend||{},STY={tour:'background:rgba(63,130,196,.28)',meal:'background:#FFF004',highlight:'background:#3F82C4',picnic:'background:transparent;border:1.5px dashed #FFC400'},used={};
+    B.forEach(function(b){b.forEach(function(x){used[x.type]=1})});
+    $('#tLeg').innerHTML=['tour','meal','highlight','picnic'].filter(function(k){return used[k]&&leg[k]}).map(function(k){return '<span><i style="'+STY[k]+'"></i>'+t(leg[k])+'</span>'}).join('');
+    fill('tChartLead',TR.schedule_intro||{ka:'გადაატარე კურსორი გრაფიკზე და ნახე, სად იქნებით ამა თუ იმ საათზე. ქვემოთ მანძილებია სასტუმროდან.',en:'Move the cursor over the chart to see where you will be at any hour. Distances from the hotel are below.',ru:'Наведите курсор на график, чтобы увидеть, где вы будете в любой час. Ниже — расстояния от отеля.'});
+    if(TR.schedule_note)fill('tNote',TR.schedule_note);else $('#tNote').hidden=true;
+    var cl=$('#cl'),cds=$$('.cd',svg),tgtDefault=clamp(11,H0,H1),sp=new Spring(tgtDefault,260,30,1);sp.t=tgtDefault;
+    function what(i,h){var r=null;B[i].forEach(function(b){if(h>=b.from&&h<b.to)r=t(b.info)});if(r)return r;if(h<9)return 'დილა სასტუმროში';if(h>=20)return 'საღამო';if(days[i].back_hour!=null&&h>=days[i].back_hour)return 'სასტუმროში';return 'გზაში'}
+    var lastRo='';
+    function render(h){
+      var x=xo(h);cl.setAttribute('x1',x);cl.setAttribute('x2',x);cds.forEach(function(c){c.setAttribute('cx',x)});
+      $('#cAt').textContent=tm(h);
+      var html='';for(var i=0;i<B.length;i++)html+='<div><b>დღე '+(i+1)+'</b><span>'+what(i,h)+'</span></div>';
+      if(html!==lastRo){$('#cRo').innerHTML=html;lastRo=html}
+    }
+    function set(e){var r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*760;sp.t=clamp(H0+(vx-X0)/(X1-X0)*(H1-H0),H0,H1)}
+    svg.addEventListener('pointermove',set);svg.addEventListener('pointerdown',set);
+    svg.addEventListener('pointerleave',function(){sp.t=tgtDefault});
+    if(RM){render(tgtDefault);return}
+    var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(svg);
+    tTick(function(dt){if(!vis)return;sp.step(dt);render(sp.v)});
+  })();
 
-/* ---------- letters ---------- */
+  /* ---------- distances from the hotel ---------- */
+  (function(){
+    var box=$('#dist'),D=TR.distances||[];if(!box)return;if(!D.length){box.hidden=true;return}
+    var mx=Math.max.apply(null,D.map(function(d){return d.km}))||1;
+    box.innerHTML=D.map(function(d,i){return '<div class="dr"><span class="km" data-n="'+d.km+'">'+d.km+' კმ</span><span class="nm"><i class="bar2" style="--w:'+(d.km/mx).toFixed(3)+(RM?'':';transition-delay:'+(i*.07).toFixed(2)+'s')+'"></i>'+t(d.name)+'</span></div>'}).join('');
+    if(RM)return;
+    var di=TDIO=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;di.disconnect();$$('#dist .km').forEach(function(k){var n=parseFloat(k.dataset.n),t0=performance.now();(function f(q){var p=clamp((q-t0)/1400,0,1),v=n*(1-Math.pow(1-p,3));k.textContent=(n%1?v.toFixed(1):Math.round(v))+' კმ';if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.3});di.observe(box);
+  })();
+
+  /* ---------- cards ---------- */
+  (function(){
+    var C=TR.cards||[];if(!C.length){$('#letters').hidden=true;return}
+    var ch=TR.cards_heading||[];if(ch[0])fill('tLh1',ch[0]);if(ch[1])fill('tLh2',ch[1]);
+    fill('tCardsLead',TR.cards_intro);
+    var R=[-4,3,-2];
+    $('#ltrs').innerHTML=C.map(function(l,i){return '<article class="ltr paper" style="--r:'+R[i%3]+'deg"><div class="top"><div class="pm" style="position:relative;right:auto;top:auto;width:70px;height:70px;transform:rotate(-12deg)">'+postmarkSVG()+'</div><div class="stp">'+stampSVG(l.color||'#3F82C4',archGlyph('#245B94',pad2(i+1)))+'</div></div>'+t(l.title,'h4')+t(l.text,'p')+'<div class="from">Martvili Palace · '+t(l.from)+'</div></article>'}).join('');
+  })();
+}
+/* home page: the tours marked "home": true (in "home_order"); with more than one, a switcher picks the tour */
 (function(){
-  if(!$('#ltrs'))return;
-  var L=[
-   {h:'ისტორია',p:'აბედათის ციხე, მარტვილის მონასტერი, სალხინოს დადიანების სასახლე და წაჩხურის ტაძარი. პირველი დღე სამეგრელოს მთავართა მემკვიდრეობას ეძღვნება.',f:'დღე 1',c:'#3F82C4',r:-4},
-   {h:'ბუნება',p:'აბგესისა და კაგუს ჩანჩქერები, მარტვილის კანიონი ნავით და აბაშის ნაპირი ბანაობისთვის.',f:'დღე 2',c:'#FFF004',r:3},
-   {h:'გემო',p:'ყველის მასტერკლასი გურძემში, ჩაი დიდ ჭყონში და ღვინო სალხინოს მარანში — მეგრული სადილით.',f:'დღე 3',c:'#FFC400',r:-2}];
-  $('#ltrs').innerHTML=L.map(function(l,i){return '<article class="ltr paper" style="--r:'+l.r+'deg"><div class="top"><div class="pm" style="position:relative;right:auto;top:auto;width:70px;height:70px;transform:rotate(-12deg)">'+postmarkSVG()+'</div><div class="stp">'+stampSVG(l.c,archGlyph('#245B94','0'+(i+1)))+'</div></div><h4>'+l.h+'</h4><p>'+l.p+'</p><div class="from">Martvili Palace · '+l.f+'</div></article>'}).join('');
+  mpTours().then(function(d){
+    var all=d.tours||[],H=all.filter(function(x){return x.home});if(!H.length)H=all.slice(0,1);if(!H.length)return;
+    H.sort(function(a,b){return (a.home_order||0)-(b.home_order||0)});
+    var sw=$('#tSw');
+    function show(k){renderTour(H[k],false);if(sw)$$('button',sw).forEach(function(b,i){b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k)})}
+    if(sw&&H.length>1){sw.innerHTML=H.map(function(T,i){var c=T.card&&T.card.title||T.title;return '<button type="button" class="glass">'+t(c)+'</button>'}).join('');sw.hidden=false;
+      $$('button',sw).forEach(function(b,i){b.onclick=function(){show(i)}})}
+    show(0);
+  }).catch(function(e){console.error('tours.json',e)});
 })();
 
 /* ---------- footer ---------- */

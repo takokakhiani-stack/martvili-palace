@@ -932,15 +932,6 @@ if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAtt
 </div></header>
 <section class="wrap" style="padding-bottom:20px">
   <div class="tgrid" id="tgrid">
-    <a class="tcard glass" href="tour-3day.html">
-      <div class="tc-i"><img src="img/canyon2.jpg" alt="მარტვილის კანიონი" loading="lazy"><span class="tc-b">3 დღე</span></div>
-      <div class="tc-t">
-        <h2>სამდღიანი ტური მარტვილში</h2>
-        <p>ისტორია, ბუნება და გემო: დადიანების სასახლე, კანიონები, ჩანჩქერები, ყველი, ჩაი და ღვინო.</p>
-        <ul class="tc-tags"><li>ისტორია</li><li>ბუნება</li><li>გემო</li></ul>
-        <span class="tc-go">ტურის ნახვა <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-    </a>
   </div>
 </section>
 </main>
@@ -2037,13 +2028,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.mpLang=function(){return LC[lang]};
 })();
 </script><script>(function(){
-var TOURS=[{id:'3day',t:'სამდღიანი ტური მარტვილში'}];
 function $(s){return document.getElementById(s)}
 var dlg=$('tdlg');if(!dlg)return;
-var sel=$('tdTour');sel.innerHTML=TOURS.map(function(t){return '<option value="'+t.id+'">'+t.t+'</option>'}).join('');
+var sel=$('tdTour');
+/* tours come from data/tours.json (one record per tour, editable from the admin panel) */
+function mpTours(){return window.__mpT||(window.__mpT=fetch('data/tours.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}))}
+function mpEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function mpT(o,tag,cls){o=o||{};if(typeof o==='string')o={ka:o};tag=tag||'span';return '<'+tag+(cls?' class="'+cls+'"':'')+(o.en?' data-en="'+mpEsc(o.en)+'"':'')+(o.ru?' data-ru="'+mpEsc(o.ru)+'"':'')+'>'+mpEsc(o.ka||o.en||'')+'</'+tag+'>'}
+mpTours().then(function(d){var v=sel.value;sel.innerHTML=(d.tours||[]).map(function(t){var c=t.card&&t.card.title||t.title||{};return '<option value="'+mpEsc(t.id)+'"'+(c.en?' data-en="'+mpEsc(c.en)+'"':'')+(c.ru?' data-ru="'+mpEsc(c.ru)+'"':'')+'>'+mpEsc(c.ka||t.id)+'</option>'}).join('');if(cur)sel.value=cur;else if(v)sel.value=v}).catch(function(){});
+
+mpTours().then(function(d){
+  var g=document.getElementById('tgrid');if(!g)return;
+  var go='<span class="tc-go">ტურის ნახვა <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  g.innerHTML=(d.tours||[]).map(function(t){var c=t.card||{};
+    return '<a class="tcard glass" href="tour.html?id='+encodeURIComponent(t.id)+'">'
+     +'<div class="tc-i"><img src="'+mpEsc(c.image||'')+'" alt="'+mpEsc((c.image_alt||{}).ka||'')+'" loading="lazy">'+(c.badge?mpT(c.badge,'span','tc-b'):'')+'</div>'
+     +'<div class="tc-t">'+mpT(c.title||t.title,'h2')+(c.text?mpT(c.text,'p'):'')
+     +(c.tags&&c.tags.length?'<ul class="tc-tags">'+c.tags.map(function(x){return mpT(x,'li')}).join('')+'</ul>':'')+go+'</div></a>'}).join('');
+}).catch(function(){});
+
 var d=new Date(),pad=function(n){return n<10?'0'+n:''+n};
 $('tdDate').min=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-var cur=/tour-3day/.test(location.pathname)?'3day':'';
+var cur='';
 function open(){if(cur)sel.value=cur;$('tdForm').hidden=false;$('tdDone').hidden=true;$('tdErr').textContent='';dlg.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){$('tdDate').focus()},400)}
 function close(){dlg.classList.remove('open');document.body.style.overflow=''}
 ['tourBook','tourBookTop','navBook','footBook'].forEach(function(id){var e=$(id);if(e)e.onclick=function(ev){ev.preventDefault();ev.stopPropagation();open()}});
