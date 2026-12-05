@@ -1,0 +1,13 @@
+{
+  "tracks": [
+    {
+      "src": "audio/sisa-tura.mp3",
+      "title": { "ka": "სისა ტურა", "en": "Sisa Tura", "ru": "Сиса Тура" },
+      "desc": {
+        "ka": "მეგრული სიმღერა · ანსამბლი „ჩვენებურები“",
+        "en": "Megrelian song · Chveneburebi ensemble",
+        "ru": "Мегрельская песня · ансамбль «Чвенебуреби»"
+      }
+    }
+  ]
+}
