@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Martvili Palace Hotel — მარტვილი, სამეგრელო</title>
 <meta name="description" content="Martvili Palace Hotel: სასტუმრო მარტვილში და სამდღიანი ეთნო-გასტრონომიული ტური.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Noto+Serif+Georgian:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Figtree:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/noto-sans-georgian-georgian-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/noto-sans-georgian-georgian-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/noto-sans-georgian-georgian-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/noto-sans-georgian-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --ease:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.65,0,.35,1);
@@ -599,14 +599,14 @@ html[data-theme=dark] .rd-foot{background:#1B1B1D}html[data-theme=dark] .rd-sec,
 @keyframes fadeS{to{opacity:.4}}
 
 /* page transition */
-.pt{position:fixed;inset:0;z-index:400;background:#E4EDF5;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translateY(-101%);will-change:transform}
+.pt{position:fixed;inset:0;z-index:400;background:#E4EDF5;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;will-change:opacity}
 .pt{flex-direction:column;gap:14px;align-content:center}.pt img{height:140px;width:auto;opacity:.95}.pt span{font-family:var(--serif);font-size:clamp(2.4rem,4.6vw,3.8rem);color:var(--ink);letter-spacing:-.01em}
-.pt.is-covering{transform:translateY(0);pointer-events:all}
+.pt.is-covering{opacity:1;visibility:visible;pointer-events:all}
 html[data-theme=dark].pt-on{color-scheme:dark}
-.pt.in-anim{transform:translateY(0);animation:ptOut .9s var(--ease) .05s forwards}
-.pt.go{transform:translateY(0);animation:ptIn .55s var(--ease) forwards;pointer-events:all}
-@keyframes ptOut{from{transform:translateY(0)}to{transform:translateY(-101%)}}
-@keyframes ptIn{from{transform:translateY(101%)}to{transform:translateY(0)}}
+.pt.in-anim{opacity:1;visibility:visible;animation:ptOut .45s ease forwards}
+.pt.go{visibility:visible;animation:ptIn .28s ease forwards;pointer-events:all}
+@keyframes ptOut{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes ptIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.pt{display:none}}
 
 .wt.open .pane{clip-path:inset(0 0 100% 0)}
@@ -1000,14 +1000,15 @@ html[data-theme=dark] .face .num,html[data-theme=dark] .rmeta .rpr,html[data-the
 html[data-theme=dark] .lbx,html[data-theme=dark] .lbn,html[data-theme=dark] .rdet-x,html[data-theme=dark] .rg-nav,html[data-theme=dark] .rbtn:hover,html[data-theme=dark] .toast,html[data-theme=dark] .calclr:hover,html[data-theme=dark] .nav.mopen .burger{background:var(--yel)!important;color:#111!important}
 html[data-theme=dark] .pillb:not(.yel)::before{background:var(--yel)}
 html[data-theme=dark] .pillb:not(.yel):hover{color:#111}
+html[data-theme=dark] .sunbtn:hover{color:var(--yel)}
+.trf-t mark{background:var(--yel);color:#111;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 </style></head><body><script>(function(){
-var p=document.createElement('div');p.className='pt';p.innerHTML='<img src="img/tree.png" alt=""><span>Martvili Palace</span>';document.body.appendChild(p);
+var p=document.createElement('div');p.className='pt';p.innerHTML='<img src="img/tree.png" alt="" decoding="sync"><span>Martvili Palace</span>';document.body.appendChild(p);
 /* arriving from another page: stay covered until the new page is ready, then lift */
 try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');p.classList.add('is-covering');document.documentElement.classList.add('pt-on');
   var lifted=false,lift=function(){if(lifted)return;lifted=true;requestAnimationFrame(function(){requestAnimationFrame(function(){if(p.classList.contains('is-covering'))p.className='pt in-anim';if(getComputedStyle(p).display==='none')document.documentElement.classList.remove('pt-on')})})};
   document.addEventListener('DOMContentLoaded',function(){
-    var loaded=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)});
-    Promise.all([loaded,document.fonts?document.fonts.ready:0]).then(lift,lift);setTimeout(lift,2500);
+    (document.fonts?document.fonts.ready:Promise.resolve()).then(lift,lift);setTimeout(lift,600);
   });
 }}catch(e){}
 p.addEventListener('animationend',function(){if(!p.classList.contains('go'))document.documentElement.classList.remove('pt-on')});
@@ -1017,7 +1018,7 @@ document.addEventListener('click',function(e){
   var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:)/.test(h))return;
   var u=h.split('#')[0];if(!u||u===location.pathname.split('/').pop())return;
   e.preventDefault();try{sessionStorage.setItem('pt','1')}catch(x){}
-  p.className='pt go';document.documentElement.classList.add('pt-on');setTimeout(function(){location.href=h},520);
+  p.className='pt go';document.documentElement.classList.add('pt-on');setTimeout(function(){location.href=h},290);
 });
 })();
 </script>
@@ -1029,14 +1030,15 @@ document.addEventListener('click',function(e){
     <span>Martvili Palace</span>
   </a>
   <div class="nl"><a class="ul" href="rooms.html">ნომრები</a><a class="ul" data-en="Tours" data-ru="Туры" href="tours.html">ტურისტული პაკეტები</a><a class="ul" data-en="Sights" data-ru="Места" href="sights.html">ღირსშესანიშნაობები</a><a class="ul" data-en="Gallery" data-ru="Галерея" href="gallery.html">ფოტოგალერეა</a><a class="ul" data-en="Location" data-ru="Локация" href="location.html">მდებარეობა</a></div>
-  <div class="nr"><div class="lang" role="group" aria-label="ენა"><button type="button" class="on" data-l="ka" aria-pressed="true">ქარ</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div><a class="ic wa" id="waBtn" href="https://wa.me/995593800700" target="_blank" rel="noopener" aria-label="WhatsApp: +995 593 800 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></svg></a><button class="theme" id="themeBtn" type="button" aria-label="მუქი რეჟიმი" aria-pressed="false"><svg class="tmoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="tsun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="ic fb" href="https://www.facebook.com/martvilipalace" target="_blank" rel="noopener" aria-label="Facebook გვერდი"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.300v7A10 10 0 0 0 22 12z"/></svg></a>
+  <div class="nr"><div class="lang" role="group" aria-label="ენა"><button type="button" class="on" data-l="ka" aria-pressed="true">ქარ</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div><a class="ic wa" id="waBtn" href="https://wa.me/995593800700" target="_blank" rel="noopener" aria-label="WhatsApp: +995 593 800 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></svg></a><a class="ic fb" href="https://www.facebook.com/martvilipalace" target="_blank" rel="noopener" aria-label="Facebook გვერდი"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.300v7A10 10 0 0 0 22 12z"/></svg></a>
     <div class="clock" aria-hidden="true">
       <svg width="46" height="24" viewBox="0 0 46 24"><path id="ckArc" d="M3 21Q23 -8 43 21" fill="none" stroke="#3F82C4" stroke-width="1.2" stroke-dasharray="2.5 3"/><circle id="ckDot" r="3.6" cx="3" cy="21" fill="#FFF004"/></svg>
       <b id="ckT">06:50</b><span id="ckL">დილა</span>
     </div>
     <button class="pillb yel" id="navBook" type="button">დაჯავშნა</button>
   </div>
-</nav>
+</nav><script>/* header layout from the previous page: no reflow while fonts load */(function(){try{var n=document.getElementById('nav'),o=JSON.parse(sessionStorage.getItem('mp-navfit')||'{}'),c=o[innerWidth+'|'+(localStorage.getItem('mp-lang')||'ka')];/* menu button exists from the first frame */var nr=n&&n.querySelector('.nr'),bk=nr&&nr.querySelector('#navBook');if(nr&&!nr.querySelector('.burger')){var b2=document.createElement('button');b2.type='button';b2.className='ic burger';b2.setAttribute('aria-label','მენიუ');b2.setAttribute('aria-expanded','false');b2.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';nr.insertBefore(b2,bk||null)}
+if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAttribute('data-fit','1')}}catch(e){}})();</script><button class="theme" id="themeBtn" type="button" aria-label="მუქი რეჟიმი" aria-pressed="false"><svg class="tmoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="tsun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 
 <main id="top">
 <header class="hero cine-on" id="hero">
@@ -2006,7 +2008,7 @@ if(b)b.onclick=function(){var d=h.getAttribute('data-theme')!=='dark';set(d);try
 var nav=document.getElementById('nav');if(!nav)return;
 var nl=nav.querySelector('.nl'),nr=nav.querySelector('.nr'),logo=nav.querySelector('.logo');if(!nl||!nr||!logo)return;
 /* burger + panel */
-var bt=document.createElement('button');bt.type='button';bt.className='ic burger';bt.setAttribute('aria-label','მენიუ');bt.setAttribute('aria-expanded','false');
+var bt=nr.querySelector('.burger')||document.createElement('button');bt.type='button';bt.className='ic burger';bt.setAttribute('aria-label','მენიუ');bt.setAttribute('aria-expanded','false');
 bt.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 var book=nr.querySelector('#navBook');nr.insertBefore(bt,book||null);
 var pn=document.createElement('div');pn.className='mnav glass';pn.id='mnav';pn.hidden=true;
@@ -2032,6 +2034,7 @@ function bad(){
   return nl.scrollWidth>nl.clientWidth+1||lr[0]<L.right+10||lr[1]>R.left-10;
 }
 function fit(){
+  if(nav.hasAttribute('data-fit')&&document.fonts&&document.fonts.status!=='loaded')return;
   nav.classList.remove('nf-s','nf-m','nf-xs','nf-x2','nf-x3');
   if(bad())nav.classList.add('nf-s');
   if(bad()){nav.classList.remove('nf-s');nav.classList.add('nf-m')}
@@ -2039,6 +2042,7 @@ function fit(){
   function tight(){var N=nav.getBoundingClientRect(),R=nr.getBoundingClientRect(),c=nr.children,mx=R.right;for(var i=0;i<c.length;i++){var x=c[i].getBoundingClientRect();if(x.width)mx=Math.max(mx,x.right)}var ls=logo.querySelector('span');return over(logo,nr)||(ls&&getComputedStyle(ls).display!=='none'&&(ls.getBoundingClientRect().right>nr.getBoundingClientRect().left-4||logo.scrollWidth>logo.clientWidth+1))||mx>N.right-4||R.left<logo.getBoundingClientRect().right+4}
   ['nf-xs','nf-x2','nf-x3'].forEach(function(c){if(tight())nav.classList.add(c)});
   if(!nav.classList.contains('nf-m'))close();
+  try{var o=JSON.parse(sessionStorage.getItem('mp-navfit')||'{}');o[innerWidth+'|'+(localStorage.getItem('mp-lang')||'ka')]=['nf-s','nf-m','nf-xs','nf-x2','nf-x3'].filter(function(c){return nav.classList.contains(c)}).join(' ');sessionStorage.setItem('mp-navfit',JSON.stringify(o))}catch(e){}
 }
 var tm;function q(){clearTimeout(tm);tm=setTimeout(fit,60)}
 addEventListener('resize',q);addEventListener('mp-lang',q);
