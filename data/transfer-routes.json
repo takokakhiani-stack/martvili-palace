@@ -1,0 +1,487 @@
+{
+ "_info": "Transfer route map template (transfer.html). One record per airport route; places are its pins. See README: Transfer route map.",
+ "routes": [
+  {
+   "id": "tbilisi",
+   "order": 1,
+   "title": {
+    "ka": "თბილისი",
+    "en": "Tbilisi",
+    "ru": "Тбилиси"
+   },
+   "subtitle": {
+    "ka": "თბილისის საერთაშორისო აეროპორტი → მარტვილი პალასი",
+    "en": "Tbilisi International Airport → Martvili Palace",
+    "ru": "Международный аэропорт Тбилиси → Мартвили Палас"
+   },
+   "places": [
+    {
+     "id": "tbilisi-international-airport",
+     "type": "start",
+     "on_route": true,
+     "name": {
+      "ka": "თბილისის საერთაშორისო აეროპორტი",
+      "en": "Tbilisi International Airport",
+      "ru": "Международный аэропорт Тбилиси"
+     },
+     "text": {
+      "ka": "ტრანსფერის საწყისი წერტილი — გამგზავრება თბილისიდან დასავლეთ საქართველოსკენ.",
+      "en": "Transfer start — departure from Tbilisi to western Georgia.",
+      "ru": "Начало трансфера — выезд из Тбилиси в Западную Грузию."
+     },
+     "lat": 41.6692,
+     "lng": 44.9547,
+     "images": [
+      "images/routes/mp2-tbilisi.jpg"
+     ]
+    },
+    {
+     "id": "mtskheta-svetitskhoveli-and-jvari",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "მცხეთა — სვეტიცხოველი და ჯვარი",
+      "en": "Mtskheta — Svetitskhoveli and Jvari",
+      "ru": "Мцхета — Светицховели и Джвари"
+     },
+     "text": {
+      "ka": "საქართველოს ძველი დედაქალაქი: სვეტიცხოვლის ტაძარი და ჯვრის მონასტერი.",
+      "en": "The old capital of Georgia: Svetitskhoveli Cathedral and Jvari Monastery.",
+      "ru": "Древняя столица Грузии: собор Светицховели и монастырь Джвари."
+     },
+     "lat": 41.842,
+     "lng": 44.7211,
+     "images": [
+      "images/routes/mp2-mtskheta.jpg",
+      "images/routes/mp2-jvari.jpg"
+     ]
+    },
+    {
+     "id": "uplistsikhe",
+     "type": "place",
+     "on_route": false,
+     "name": {
+      "ka": "უფლისციხე",
+      "en": "Uplistsikhe",
+      "ru": "Уплисцихе"
+     },
+     "text": {
+      "ka": "კლდეში ნაკვეთი ქალაქი მტკვრის პირას.",
+      "en": "A rock-cut town by the Mtkvari river.",
+      "ru": "Пещерный город на берегу Куры."
+     },
+     "lat": 41.9672,
+     "lng": 44.2072,
+     "images": [
+      "images/routes/mp2-uplistsikhe.jpg"
+     ],
+     "popup_at": {
+      "lat": 42.02,
+      "lng": 44.2
+     }
+    },
+    {
+     "id": "katskhi-pillar",
+     "type": "place",
+     "on_route": false,
+     "name": {
+      "ka": "კაცხის სვეტი",
+      "en": "Katskhi Pillar",
+      "ru": "Кацхийский столп"
+     },
+     "text": {
+      "ka": "კლდის ბუნებრივ სვეტზე აღმართული ტაძარი.",
+      "en": "A church built on a natural rock pillar.",
+      "ru": "Храм на природном скальном столпе."
+     },
+     "lat": 42.2877,
+     "lng": 43.2157,
+     "images": [
+      "images/routes/mp2-katskhi.jpg"
+     ]
+    },
+    {
+     "id": "gelati-and-motsameta",
+     "type": "place",
+     "on_route": false,
+     "name": {
+      "ka": "გელათი და მოწამეთა",
+      "en": "Gelati and Motsameta",
+      "ru": "Гелати и Моцамета"
+     },
+     "text": {
+      "ka": "ისტორიული სამონასტრო კომპლექსები ქუთაისთან.",
+      "en": "Historic monastery complexes near Kutaisi.",
+      "ru": "Исторические монастырские комплексы близ Кутаиси."
+     },
+     "lat": 42.2947,
+     "lng": 42.7683,
+     "images": [
+      "images/routes/mp2-gelati.jpg",
+      "images/routes/mp2-motsameta.jpg"
+     ],
+     "popup_at": {
+      "lat": 42.249,
+      "lng": 42.736
+     },
+     "card_two_photos": true
+    },
+    {
+     "id": "okatse-canyon",
+     "type": "place",
+     "on_route": false,
+     "name": {
+      "ka": "ოკაცეს კანიონი",
+      "en": "Okatse Canyon",
+      "ru": "Каньон Окаце"
+     },
+     "text": {
+      "ka": "კლდეზე დაკიდებული ბილიკი კანიონის თავზე.",
+      "en": "A hanging walkway above the canyon.",
+      "ru": "Подвесная тропа над каньоном."
+     },
+     "lat": 42.4558,
+     "lng": 42.5233,
+     "images": [
+      "images/routes/mp2-okatse.jpg"
+     ],
+     "popup_at": {
+      "lat": 42.305,
+      "lng": 42.53
+     }
+    },
+    {
+     "id": "martvili-palace-hotel",
+     "type": "end",
+     "on_route": true,
+     "name": {
+      "ka": "სასტუმრო „მარტვილი პალასი“",
+      "en": "Martvili Palace Hotel",
+      "ru": "Отель «Мартвили Палас»"
+     },
+     "text": {
+      "ka": "თქვენი დანიშნულების ადგილი — სიმშვიდე, ბუნება და კომფორტული დასვენება მარტვილის გულში.",
+      "en": "Your destination — peace, nature and a comfortable stay in the heart of Martvili.",
+      "ru": "Ваш пункт назначения — покой, природа и комфортный отдых в самом сердце Мартвили."
+     },
+     "lat": 42.4148,
+     "lng": 42.3792,
+     "images": [
+      "images/routes/martvili-palace.jpg"
+     ],
+     "fallback_image": "img/hero-facade-dusk.jpg"
+    }
+   ]
+  },
+  {
+   "id": "kutaisi",
+   "order": 2,
+   "title": {
+    "ka": "ქუთაისი",
+    "en": "Kutaisi",
+    "ru": "Кутаиси"
+   },
+   "subtitle": {
+    "ka": "ქუთაისის საერთაშორისო აეროპორტი → მარტვილი პალასი",
+    "en": "Kutaisi International Airport → Martvili Palace",
+    "ru": "Международный аэропорт Кутаиси → Мартвили Палас"
+   },
+   "places": [
+    {
+     "id": "kutaisi-international-airport",
+     "type": "start",
+     "on_route": true,
+     "name": {
+      "ka": "ქუთაისის საერთაშორისო აეროპორტი",
+      "en": "Kutaisi International Airport",
+      "ru": "Международный аэропорт Кутаиси"
+     },
+     "text": {
+      "ka": "ტრანსფერის საწყისი წერტილი — დასავლეთ საქართველოს მთავარი საჰაერო კარიბჭე.",
+      "en": "Transfer starting point — the main air gateway of western Georgia.",
+      "ru": "Начальная точка трансфера — главные воздушные ворота Западной Грузии."
+     },
+     "lat": 42.1767,
+     "lng": 42.4826,
+     "images": [
+      "images/routes/mp2-kutaisi.jpg"
+     ],
+     "wikipedia": "David_the_Builder_Kutaisi_International_Airport"
+    },
+    {
+     "id": "bagrati-cathedral",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "ბაგრატის ტაძარი",
+      "en": "Bagrati Cathedral",
+      "ru": "Храм Баграта"
+     },
+     "text": {
+      "ka": "XI საუკუნის ტაძარი ქუთაისში.",
+      "en": "An 11th-century cathedral in Kutaisi.",
+      "ru": "Собор XI века в Кутаиси."
+     },
+     "lat": 42.2773,
+     "lng": 42.7042,
+     "images": [
+      "images/routes/mp2-bagrati2.jpg"
+     ],
+     "wikipedia": "Bagrati_Cathedral"
+    },
+    {
+     "id": "sataplia-reserve",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "სათაფლიის ნაკრძალი",
+      "en": "Sataplia Reserve",
+      "ru": "Заповедник Сатаплия"
+     },
+     "text": {
+      "ka": "დინოზავრის ნაკვალევი, მღვიმე და ტყე.",
+      "en": "Dinosaur footprints, a cave and forest.",
+      "ru": "Следы динозавров, пещера и лес."
+     },
+     "lat": 42.3117,
+     "lng": 42.6738,
+     "images": [
+      "images/routes/mp2-sataplia.jpg"
+     ],
+     "wikipedia": "Sataplia_Managed_Reserve"
+    },
+    {
+     "id": "prometheus-cave",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "პრომეთეს მღვიმე",
+      "en": "Prometheus Cave",
+      "ru": "Пещера Прометея"
+     },
+     "text": {
+      "ka": "მიწისქვეშა დარბაზები და მიწისქვეშა მდინარე.",
+      "en": "Underground halls and an underground river.",
+      "ru": "Подземные залы и подземная река."
+     },
+     "lat": 42.3766,
+     "lng": 42.6006,
+     "images": [
+      "images/routes/mp2-prometheus.jpg"
+     ],
+     "wikipedia": "Prometheus_Cave"
+    },
+    {
+     "id": "kinchkha-waterfall",
+     "type": "place",
+     "on_route": false,
+     "name": {
+      "ka": "კინჩხას ჩანჩქერი",
+      "en": "Kinchkha Waterfall",
+      "ru": "Водопад Кинчха"
+     },
+     "text": {
+      "ka": "მაღალი ჩანჩქერი ოკაცეს კანიონის მახლობლად.",
+      "en": "A high waterfall near Okatse Canyon.",
+      "ru": "Высокий водопад близ каньона Окаце."
+     },
+     "lat": 42.4944,
+     "lng": 42.5528,
+     "images": [
+      "images/routes/mp2-kinchkha.jpg"
+     ],
+     "popup_at": {
+      "lat": 42.3235,
+      "lng": 42.5
+     },
+     "wikipedia": "Kinchkha_Waterfall"
+    },
+    {
+     "id": "martvili-palace-hotel",
+     "type": "end",
+     "on_route": true,
+     "name": {
+      "ka": "სასტუმრო „მარტვილი პალასი“",
+      "en": "Martvili Palace Hotel",
+      "ru": "Отель «Мартвили Палас»"
+     },
+     "text": {
+      "ka": "თქვენი დანიშნულების ადგილი — სიმშვიდე, ბუნება და კომფორტული დასვენება მარტვილის გულში.",
+      "en": "Your destination — peace, nature and a comfortable stay in the heart of Martvili.",
+      "ru": "Ваш пункт назначения — покой, природа и комфортный отдых в самом сердце Мартвили."
+     },
+     "lat": 42.4148,
+     "lng": 42.3792,
+     "images": [
+      "images/routes/martvili-palace.jpg"
+     ],
+     "fallback_image": "img/hero-facade-dusk.jpg"
+    }
+   ]
+  },
+  {
+   "id": "batumi",
+   "order": 3,
+   "title": {
+    "ka": "ბათუმი",
+    "en": "Batumi",
+    "ru": "Батуми"
+   },
+   "subtitle": {
+    "ka": "ბათუმის საერთაშორისო აეროპორტი → მარტვილი პალასი",
+    "en": "Batumi International Airport → Martvili Palace",
+    "ru": "Международный аэропорт Батуми → Мартвили Палас"
+   },
+   "places": [
+    {
+     "id": "batumi-international-airport",
+     "type": "start",
+     "on_route": true,
+     "name": {
+      "ka": "ბათუმის საერთაშორისო აეროპორტი",
+      "en": "Batumi International Airport",
+      "ru": "Международный аэропорт Батуми"
+     },
+     "text": {
+      "ka": "ტრანსფერის საწყისი წერტილი — შავი ზღვის სანაპიროდან პირდაპირ სამეგრელოსკენ.",
+      "en": "Transfer starting point — from the Black Sea coast straight to Samegrelo.",
+      "ru": "Начальная точка трансфера — с побережья Чёрного моря прямо в Самегрело."
+     },
+     "lat": 41.5992,
+     "lng": 41.5994,
+     "images": [
+      "images/routes/mp2-batumi.jpg"
+     ],
+     "wikipedia": "Batumi_International_Airport"
+    },
+    {
+     "id": "batumi-botanical-garden",
+     "type": "place",
+     "on_route": false,
+     "name": {
+      "ka": "ბათუმის ბოტანიკური ბაღი",
+      "en": "Batumi Botanical Garden",
+      "ru": "Батумский ботанический сад"
+     },
+     "text": {
+      "ka": "მცენარეთა მდიდარი კოლექცია ზღვის პირას, მწვანე კონცხზე.",
+      "en": "A rich plant collection on a green cape by the sea.",
+      "ru": "Богатая коллекция растений на зелёном мысу у моря."
+     },
+     "lat": 41.6937,
+     "lng": 41.7081,
+     "images": [
+      "images/routes/mp2-botanical.jpg"
+     ],
+     "wikipedia": "Batumi_Botanical_Garden"
+    },
+    {
+     "id": "petra-fortress",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "პეტრას ციხე",
+      "en": "Petra Fortress",
+      "ru": "Крепость Петра"
+     },
+     "text": {
+      "ka": "ზღვისპირა ბორცვზე აღმართული ძველი ციხის ნანგრევები.",
+      "en": "Ruins of an old fortress on a seaside hill.",
+      "ru": "Руины древней крепости на приморском холме."
+     },
+     "lat": 41.7686,
+     "lng": 41.7536,
+     "images": [
+      "images/routes/mp2-petra.jpg"
+     ],
+     "wikipedia": "Petra_(Georgia)"
+    },
+    {
+     "id": "shekvetili-dendrological-park",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "შეკვეთილის დენდროლოგიური პარკი",
+      "en": "Shekvetili Dendrological Park",
+      "ru": "Дендропарк Шекветили"
+     },
+     "text": {
+      "ka": "იშვიათი ხეები და ფრინველები შავი ზღვის სანაპიროზე.",
+      "en": "Rare trees and birds on the Black Sea coast.",
+      "ru": "Редкие деревья и птицы на побережье Чёрного моря."
+     },
+     "lat": 41.9215,
+     "lng": 41.7706,
+     "images": [
+      "images/routes/mp2-shekvetili.jpg"
+     ],
+     "wikipedia": "Shekvetili_Dendrological_Park"
+    },
+    {
+     "id": "kolkheti-national-park-lake-paliastomi",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "კოლხეთის ეროვნული პარკი (პალიასტომის ტბა)",
+      "en": "Kolkheti National Park (Lake Paliastomi)",
+      "ru": "Колхидский нацпарк (озеро Палиастоми)"
+     },
+     "text": {
+      "ka": "ტბა პალიასტომი, ჭარბტენიანი ტყეები და ფრინველთა სამყარო.",
+      "en": "Lake Paliastomi, wetland forests and birdlife.",
+      "ru": "Озеро Палиастоми, водно-болотные леса и птицы."
+     },
+     "lat": 42.118,
+     "lng": 41.705,
+     "images": [
+      "images/routes/mp2-kolkheti.jpg"
+     ],
+     "wikipedia": "Kolkheti_National_Park"
+    },
+    {
+     "id": "nokalakevi-archaeopolis",
+     "type": "place",
+     "on_route": true,
+     "name": {
+      "ka": "ნოქალაქევი (არქეოპოლისი)",
+      "en": "Nokalakevi (Archaeopolis)",
+      "ru": "Нокалакеви (Археополис)"
+     },
+     "text": {
+      "ka": "ძველი ციხე-ქალაქი და გოგირდის წყლები მდინარე ტეხურის პირას.",
+      "en": "An ancient fortress town and sulphur waters on the Tekhuri river.",
+      "ru": "Древний город-крепость и серные воды на реке Техури."
+     },
+     "lat": 42.3573,
+     "lng": 42.1946,
+     "images": [
+      "images/routes/mp2-nokalakevi.jpg"
+     ],
+     "fallback_image": "img/nokalakevi.jpg",
+     "wikipedia": "Nokalakevi"
+    },
+    {
+     "id": "martvili-palace-hotel",
+     "type": "end",
+     "on_route": true,
+     "name": {
+      "ka": "სასტუმრო „მარტვილი პალასი“",
+      "en": "Martvili Palace Hotel",
+      "ru": "Отель «Мартвили Палас»"
+     },
+     "text": {
+      "ka": "თქვენი დანიშნულების ადგილი — სიმშვიდე, ბუნება და კომფორტული დასვენება მარტვილის გულში.",
+      "en": "Your destination — peace, nature and a comfortable stay in the heart of Martvili.",
+      "ru": "Ваш пункт назначения — покой, природа и комфортный отдых в самом сердце Мартвили."
+     },
+     "lat": 42.4148,
+     "lng": 42.3792,
+     "images": [
+      "images/routes/martvili-palace.jpg"
+     ],
+     "fallback_image": "img/hero-facade-dusk.jpg"
+    }
+   ]
+  }
+ ]
+}

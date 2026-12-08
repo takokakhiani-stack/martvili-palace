@@ -30,3 +30,27 @@ Main fields of a tour record:
 Any number of days works (1, 2, 3, 7…): each day gets its own sun arc panel and its own lane in the hourly chart,
 and any number of stops per day. Optional parts that are left out are hidden on the page
 (`schedule_intro` falls back to a general sentence).
+
+## Transfer route map (template)
+
+`transfer.html` (`transfer.html?from=<route id>`) is built from `data/transfer-routes.json`, the same way tours come from `data/tours.json`.
+Each record in `routes[]` is one airport route: it gets a card under the map and its own animated drive to the hotel.
+Each record in its `places[]` is one pin with its photo. So the admin panel only has to add, change or remove records
+in this file; adding a route record adds a new route, adding a place record adds a new pin with its photo.
+
+Texts are objects `{ "ka": "…", "en": "…", "ru": "…" }`.
+
+Route record: `id` (used in the URL), `order` (card order), `title`, `subtitle`, `places[]`.
+
+Place record, listed in travel order (first = airport, last = hotel):
+
+- `id`, `name`, `text` — pin title and the short line in its photo card
+- `lat`, `lng` — where the pin stands
+- `images[]` — photo paths (e.g. `images/routes/…jpg`); the card shows all of them, a click opens a photo full size
+- `type`: `start` (airport), `end` (hotel) or `place`
+- `on_route`: `true` — the road goes through this point; `false` — the road passes by and only the pin lights up with its photo
+- `popup_at` (`lat`, `lng`, optional) — the point on the road where the car opens this place's photo (for places off the road)
+- `card_two_photos` (optional) — show the first two photos side by side
+
+The road between `on_route` places is fetched from OSRM (OpenStreetMap routing). If that service is unreachable,
+the page uses the saved line in `data/routes-geo.json` (by route `id`), or straight segments for a route that has none there.
