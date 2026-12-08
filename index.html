@@ -1204,7 +1204,7 @@ if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAtt
     <div class="trf-c glass fu">
       <div class="trf-l"><div class="trf-row"><span>ქუთაისი</span><b>44 კმ</b></div><div class="trf-row"><span>ბათუმი</span><b>147 კმ</b></div><div class="trf-row"><span>თბილისი</span><b>284 კმ</b></div></div>
       <div class="trf-r"><h3>ტრანსფერი<br>აეროპორტიდან</h3><p>დაამატე ჯავშნისას ერთი ნიშნულით ან მოითხოვე ცალკე.</p>
-        <div class="lk"><button type="button" class="hs-2" id="trfBtn">ტრანსფერის მოთხოვნა <span aria-hidden="true">→</span></button><a class="hs-2" href="location.html">რუკაზე ნახვა <span aria-hidden="true">→</span></a></div></div>
+        <div class="lk"><button type="button" class="hs-2" id="trfBtn">ტრანსფერის მოთხოვნა <span aria-hidden="true">→</span></button><a class="hs-2" href="transfer.html">რუკაზე ნახვა <span aria-hidden="true">→</span></a></div></div>
     </div>
   </div>
 </section>
@@ -1602,6 +1602,7 @@ if(location.hash==='#book')setTimeout(openD,2300);
 function wantTransfer(){S.transfer=true;var t=$('#tgT');if(t)t.setAttribute('aria-pressed','true');resetChk&&resetChk();saveSel();openD()}
 if($('#trfBtn'))$('#trfBtn').onclick=function(e){e.stopPropagation();wantTransfer()};
 if(location.hash==='#transfer')setTimeout(function(){var t=$('#transfer');if(t)t.scrollIntoView()},400);
+if(location.hash==='#transfer-request')setTimeout(function(){var t=$('#transfer');if(t)t.scrollIntoView();wantTransfer()},400);
 $('#vArr').textContent=fmt(S.a);$('#vLeave').textContent=fmt(S.b);
 var chk=$('#chk'),chkA=$('#chkA'),chkB=$('#chkB');
 /* guests */
