@@ -1260,7 +1260,8 @@ var LB=L.layerGroup().addTo(map);
 /* sharp map tiles (Esri World Topo: green landscape, mountains, rivers). When the first tile arrives, our drawn relief and labels are hidden;
    if the tiles cannot load, the drawn map stays as it was */
 var TOPO=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,crossOrigin:true,
-  attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  attribution:'&copy; OpenStreetMap contributors &copy; CARTO'});/* not added: CARTO now asks for an API key and shows a watermark; our own drawn map is used everywhere */
+map.attributionControl.addAttribution('Map data &copy; Natural Earth, roads &copy; OpenStreetMap');
 TOPO.on('tileerror',function(e){e.tile.style.visibility='hidden'});TOPO.once('tileload',function(){map.getContainer().classList.add('tiles-on');/* real tiles cover everything: allow a wider view so the whole route fits */MAPB=MAPB.pad(.5);map.setMaxBounds(MAPB);fitMin();if(!playing&&cur)map.fitBounds(allBounds(),{padding:[70,70],maxZoom:9})});
 CITY.forEach(function(c){L.marker([c[1],c[2]],{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'rt-lbl l'+c[3],html:'<i></i><span>'+c[0]+'</span>',iconSize:[0,0]})}).addTo(LB)});
 AREA.forEach(function(c){L.marker([c[1],c[2]],{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'rt-area'+(c[3]?' sea':''),html:'<span>'+c[0]+'</span>',iconSize:[0,0]})}).addTo(LB)});
