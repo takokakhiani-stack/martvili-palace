@@ -1363,11 +1363,13 @@ function freeOf(d,t){var k=dkey(d),c=ROOMS[t].cnt;if(hsh(k)%13===0)return 0;var 
 function totalFree(d){var s=0;for(var t=0;t<ROOMS.length;t++)s+=freeOf(d,t);return s}
 function iso(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
 function mk(y,m,d){return new Date(y,m,d)}
-var BASE={y:2026,m:11},TODAY=mk(2026,10,22);
+/* calendar starts from the real current month; days before today are closed */
+var NOW=new Date(),BASE={y:NOW.getFullYear(),m:NOW.getMonth()},TODAY=mk(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()-1);
 var S={a:null,b:null,guests:2,transfer:false,mi:0,hover:null,state:'idle',pref:null,avail:null,picked:false};
 function iso(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
 function saveSel(){try{var k=S.picked&&S.a&&S.b;sessionStorage.setItem('mp-sel',JSON.stringify(k?{a:iso(S.a),b:iso(S.b),g:S.guests,t:S.transfer,p:true}:{g:S.guests,t:S.transfer,p:false}))}catch(e){}}
 (function(){try{var o=JSON.parse(sessionStorage.getItem('mp-sel')||'null');if(o){if(o.p&&o.a&&o.b){S.a=new Date(o.a+'T00:00:00');S.b=new Date(o.b+'T00:00:00');S.picked=true}if(o.g)S.guests=o.g;S.transfer=!!o.t}}catch(e){}})();
+if(S.a&&S.a<=TODAY){S.a=null;S.b=null;S.picked=false}
 var bar=$('#bar'),popD=$('#popD'),popG=$('#popG'),calG=$('#calG');
 function fmt(d){return d?WDS[d.getDay()]+' '+d.getDate()+' '+MONS[d.getMonth()]:'—'}
 function nights(){return S.a&&S.b?Math.round((S.b-S.a)/864e5):0}
