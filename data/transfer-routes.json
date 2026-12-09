@@ -399,7 +399,7 @@
     {
      "id": "shekvetili-dendrological-park",
      "type": "place",
-     "on_route": true,
+     "on_route": false,
      "name": {
       "ka": "შეკვეთილის დენდროლოგიური პარკი",
       "en": "Shekvetili Dendrological Park",
@@ -415,7 +415,11 @@
      "images": [
       "images/routes/mp2-shekvetili.jpg"
      ],
-     "wikipedia": "Shekvetili_Dendrological_Park"
+     "wikipedia": "Shekvetili_Dendrological_Park",
+     "popup_at": {
+      "lat": 41.921,
+      "lng": 41.778
+     }
     },
     {
      "id": "kolkheti-national-park-lake-paliastomi",

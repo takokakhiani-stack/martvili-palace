@@ -1106,7 +1106,7 @@ html[data-theme=dark] .rt-city.on{border-color:var(--yel)}
 @media(max-width:900px){.rt-stops{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.rt .rt-map{height:72vh!important;min-height:470px}.rt-pop .leaflet-popup-content{width:270px!important}.rt-pop .pp-im{height:170px}.rt-pop .pp-d{display:none}.rt-stops{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rt-sky{display:none}}
-.rt-auto{width:46px;height:62px;display:grid;place-items:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}.rt-auto svg{width:30px;height:52px}
+.rt-auto{width:24px;height:46px;display:block;transform-origin:12px 29px;scale:.68}.rt-auto svg{width:24px;height:46px;display:block;overflow:visible}
 /* lighter rendering */
 .mpin b{filter:none}.mpin path{paint-order:stroke}.rt-auto{filter:none}
 .rt-pop .leaflet-popup-content-wrapper{box-shadow:0 0 0 4px #fff,0 0 0 8px #FFF004,0 14px 26px -12px rgba(15,27,45,.5)}
@@ -1141,6 +1141,36 @@ html[data-theme=dark] .rt-city.on{border-color:var(--yel)}
 .rt-lb button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:#FFF004;color:#0F1B2D;font:700 22px/44px var(--sans);border:0;cursor:pointer}
 /* buttons keep dark text on yellow and white in both themes */
 .rt-pause{background:#fff!important;color:#0F1B2D!important}.rt-replay,.rt-btn{background:#FFF004;color:#0F1B2D!important}.rt-btn:hover{background:#0F1B2D;color:#fff!important}
+/* 3D road layers: the shadow falls down-right and is blurred, the glow sits a little lower, the light line a little higher */
+.leaflet-r3s-pane{filter:blur(4px);transform:translate(3px,10px)}.leaflet-r3d-pane{transform:translate(2px,6px)}.leaflet-r3w-pane{transform:translate(0,4px)}.leaflet-r3h-pane{transform:translate(0,-2.4px)}
+.rt-arc-head{filter:drop-shadow(0 0 6px rgba(250,204,21,.9))}
+/* sharp tiles on: hide our drawn base under them; compact map box */
+.tiles-on .leaflet-land-pane,.tiles-on .leaflet-relief-pane,.tiles-on .leaflet-base-pane{display:none}
+.rt .rt-map{height:min(60vh,540px)!important;min-height:400px!important}
+@media(max-width:600px){.rt .rt-map{height:58vh!important;min-height:360px!important}}
+.leaflet-tile:not(.leaflet-tile-loaded){visibility:hidden!important}
+@media(max-width:600px){.rt-pop .leaflet-popup-content{width:220px!important}.rt-pop .pp-im{height:118px}.rt-pop .pp-t{font-size:15px}}
+/* softer relief so the route and pins read first; livelier colours */
+.leaflet-tile-pane{filter:saturate(2.2) contrast(1.08) brightness(.97)}
+/* TEST: glass design. The map sits behind frosted glass, the route is a clear glass tube with the yellow line inside */
+.rt-map:not(.glass) .leaflet-frost-pane,.rt-map:not(.glass) .leaflet-r3s-pane,.rt-map:not(.glass) .leaflet-r3w-pane{display:none}
+.glass .leaflet-r3w-pane{transform:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.9))}
+.glass .leaflet-r3s-pane{filter:blur(5px);transform:translate(0,7px)}
+.glass .leaflet-lbl-pane{opacity:.85}
+.glass .mpin b{filter:drop-shadow(0 6px 10px rgba(15,27,45,.35))}
+.rt-glass{gap:6px}.rt-glass::before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid #0F1B2D;background:transparent}.rt-glass.on::before{background:#FFF004}
+.tiles-on:not(.glass) .leaflet-lbl-pane{display:none}
+.rt-map .leaflet-frost-pane{display:none}
+.rt-map .leaflet-base-pane{filter:none!important;opacity:1!important}
+#rtMap.rt-map{background:#2F95D6!important}
+.rt-area.sea span{color:#fff!important;text-shadow:0 0 4px #1C6FA6,0 0 2px #1C6FA6!important}
+.leaflet-mtnP-pane{filter:blur(9px)}.tiles-on .leaflet-mtnP-pane{display:none}
+/* 3D pins: solid ball-shaded body, a visible thickness on the shadow side, a domed white face and a shadow on the ground */
+.mpin b{filter:drop-shadow(1.2px 1.6px 0 #07101C) drop-shadow(1px 1.3px 0 #07101C) drop-shadow(.8px 1px 0 #050B14) drop-shadow(0 9px 6px rgba(15,27,45,.38))!important}
+.mpin.on b,.mpin.hov b,.mpin.end b{filter:drop-shadow(1.2px 1.6px 0 #8E7E00) drop-shadow(1px 1.3px 0 #8E7E00) drop-shadow(.8px 1px 0 #6E6100) drop-shadow(0 9px 6px rgba(15,27,45,.38))!important}
+.mpin circle.hc{fill:url(#pgH)!important;stroke:rgba(15,27,45,.35)!important;stroke-width:1.2!important}
+.mpin path.gl{fill:rgba(255,255,255,.55)!important}
+.mpin::before{left:5px!important;bottom:-7px!important;width:30px!important;height:11px!important;background:radial-gradient(closest-side,rgba(15,27,45,.55),rgba(15,27,45,0))!important}
 </style></head><body><script>(function(){
 var p=document.createElement('div');p.className='pt';p.innerHTML='<img src="img/tree.png" alt="" decoding="sync"><span>Martvili Palace</span>';document.body.appendChild(p);
 /* arriving from another page: stay covered until the new page is ready, then lift */
@@ -1174,12 +1204,12 @@ if(n&&c!==undefined){c&&n.classList.add.apply(n.classList,c.split(' '));n.setAtt
 </section>
 <section class="wrap">
   <div class="rt-map-card">
-    <div class="rt-prog" aria-hidden="true"><i id="rtProg"></i></div><div id="rtMap" class="rt-map" role="region" aria-label="მარშრუტის რუკა"></div>
+    <div class="rt-prog" aria-hidden="true"><i id="rtProg"></i></div><div id="rtMap" class="rt-map glass" role="region" aria-label="მარშრუტის რუკა"></div>
     <div class="rt-ctl"><button type="button" class="rt-pause" id="rtPause" aria-pressed="false"><svg class="ip" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg><svg class="ir" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>პაუზა</span></button><button type="button" class="rt-replay" id="rtReplay"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>თავიდან ჩვენება</button></div>
   </div>
   <div class="rt-cities" id="rtCities" role="tablist" aria-label="აირჩიე აეროპორტი"></div>
   
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7593" stop-opacity=".62"/><stop offset=".55" stop-color="#16263c" stop-opacity=".5"/><stop offset="1" stop-color="#0b1524" stop-opacity=".72"/></linearGradient><linearGradient id="pgY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff86a" stop-opacity=".95"/><stop offset=".6" stop-color="#ffef00" stop-opacity=".82"/><stop offset="1" stop-color="#d9b800" stop-opacity=".9"/></linearGradient></defs></svg><div class="rt-stops" id="rtStops"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pgN" cx=".32" cy=".26" r=".95"><stop offset="0" stop-color="#7C98BC"/><stop offset=".45" stop-color="#22364F"/><stop offset="1" stop-color="#0A1322"/></radialGradient><radialGradient id="pgY" cx=".32" cy=".26" r=".95"><stop offset="0" stop-color="#FFFDB8"/><stop offset=".45" stop-color="#FFF004"/><stop offset="1" stop-color="#B9A400"/></radialGradient><radialGradient id="pgH" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#F1F4F8"/><stop offset="1" stop-color="#C9D2DD"/></radialGradient></defs></svg><div class="rt-stops" id="rtStops"></div>
   <div class="rt-cta"><a class="rt-btn" href="index.html#transfer-request">ტრანსფერის მოთხოვნა →</a></div>
 </section>
 </main>
@@ -1201,16 +1231,21 @@ window.rtFb=function(m){var f=m.dataset.fb;if(f){m.dataset.fb='';m.src=f;return}
 function im(src,s){return '<img src="'+src+'" alt="" loading="lazy" data-fb="'+(s.fb||'')+'" data-wk="'+(s.wk||'')+'" onerror="rtFb(this)" onload="this.parentNode.classList.add(\'ok\')">'}
 var map=L.map('rtMap',{zoomSnap:.5,zoomControl:true,scrollWheelZoom:false}).setView([42.1,43.3],8);
 function CL(c){return c}
-map.setMinZoom(innerWidth>700?8:7);
+var MAPB=L.latLngBounds([[40.4,39.4],[44.2,47.4]]);map.setMaxBounds(MAPB);map.options.maxBoundsViscosity=1;
+function fitMin(){map.setMinZoom(Math.ceil(map.getBoundsZoom(MAPB,true)*2)/2)}fitMin();addEventListener('resize',function(){map.invalidateSize();fitMin()});
 map.attributionControl.setPrefix(false);
 /* our own drawn base: sea, land, borders, rivers, roads, towns. Always underneath; live tiles cover it when they load */
-map.createPane('base');map.getPane('base').style.zIndex=150;
-map.createPane('land').style.zIndex=130;map.createPane('relief').style.zIndex=135;
+map.createPane('base');map.getPane('base').style.zIndex=150;map.createPane('lbl').style.zIndex=385;map.createPane('frost').style.zIndex=300;
+L.rectangle([[25,25],[55,60]],{pane:'frost',stroke:false,fillColor:'#ffffff',fillOpacity:.26,interactive:false}).addTo(map);
+map.createPane('land').style.zIndex=130;map.createPane('mtnP').style.zIndex=132;map.createPane('relief').style.zIndex=135;
 var cv=L.canvas({pane:'base',padding:.5}),cvL=L.canvas({pane:'land',padding:.5}),cvR=L.canvas({pane:'relief',padding:.8});
 var CITY=[['თბილისი',41.7151,44.8271,1],['ქუთაისი',42.2679,42.6946,1],['ბათუმი',41.6168,41.6367,1],['რუსთავი',41.5495,44.9930,2],['მცხეთა',41.8457,44.7190,2],['გორი',41.9842,44.1158,2],['ხაშური',41.9950,43.5990,2],['ზესტაფონი',42.1103,43.0525,2],['სამტრედია',42.1550,42.3360,2],['ფოთი',42.1462,41.6719,1],['ზუგდიდი',42.5088,41.8709,1],['სენაკი',42.2700,42.0670,2],['ხონი',42.3220,42.4220,3],['ოზურგეთი',41.9244,42.0068,2],['ახალციხე',41.6390,42.9826,2],['ბორჯომი',41.8406,43.3803,2],['თელავი',41.9198,45.4731,2],['ამბროლაური',42.5194,43.1500,3],['მესტია',43.0459,42.7300,2],['ჭიათურა',42.2900,43.2810,3],['ახალქალაქი',41.4050,43.4860,3],['გურჯაანი',41.7440,45.8010,3],['სიღნაღი',41.6200,45.9220,3],['ქობულეთი',41.8200,41.7750,3],['წყალტუბო',42.3410,42.6000,3],['აბაშა',42.2050,42.2000,3]];
 var AREA=[['შავი ზღვა',42.45,40.55,1],['რუსეთი',43.55,44.9],['თურქეთი',40.95,42.2],['სომხეთი',40.95,44.4],['აზერბაიჯანი',41.25,46.55]];
 fetch('data/basemap.json').then(function(r){return r.json()}).then(function(D){
- L.imageOverlay('img/relief-map.jpg',[[40.4,39.4],[44.2,47.4]],{pane:'land',interactive:false}).addTo(map);
+ /* flat map, no relief: land and Georgia as plain fresh colours over a blue sea */
+ /* like a real map: green lowlands, deeper greens up the mountains, white snow peaks; flat colours, no shading */
+ L.geoJSON(D.land,{renderer:cvL,pane:'land',style:{stroke:false,fillColor:'#9BD26E',fillOpacity:1},interactive:false}).addTo(map);
+ var MC=['#8CCB5E','#72B84C','#5FA545','#7FA05A','#E9F1E4'];L.geoJSON(D.mtn.filter(function(f){return f.properties.l<4}),{renderer:L.canvas({pane:'mtnP',padding:.8}),pane:'mtnP',style:function(f){return{stroke:false,fillColor:MC[Math.min(4,f.properties.l)],fillOpacity:1}},interactive:false}).addTo(map);
  L.geoJSON(D.ctry,{renderer:cv,pane:'base',style:function(f){return f.properties.ge?{color:'#6F8C52',weight:2.2,fill:false}:{color:'#A3AE93',weight:1.2,fill:false}},interactive:false}).addTo(map);
  if(0)L.geoJSON(D.adm1,{renderer:cv,pane:'base',style:{color:'#9DB585',weight:1,dashArray:'4 4',fill:false},interactive:false}).addTo(map);
  L.geoJSON(D.lakes,{renderer:cvL,pane:'land',style:{stroke:false,fillColor:'#8FCBE3',fillOpacity:1},interactive:false}).addTo(map);
@@ -1218,22 +1253,33 @@ fetch('data/basemap.json').then(function(r){return r.json()}).then(function(D){
  var minor=D.roads.filter(function(f){return f.properties.t!=='Major Highway'&&f.properties.r>4}),major=D.roads.filter(function(f){return !(f.properties.t!=='Major Highway'&&f.properties.r>4)});
  L.geoJSON(minor,{renderer:cv,pane:'base',style:{color:'#B9C4A6',weight:3},interactive:false}).addTo(map);
  L.geoJSON(minor,{renderer:cv,pane:'base',style:{color:'#FFFFFF',weight:1.6},interactive:false}).addTo(map);
- L.geoJSON(major,{renderer:cv,pane:'base',style:{color:'#D59A4E',weight:5},interactive:false}).addTo(map);
- L.geoJSON(major,{renderer:cv,pane:'base',style:{color:'#F9C877',weight:3},interactive:false}).addTo(map);
+ L.geoJSON(major,{renderer:cv,pane:'base',style:{color:'#B9C4A6',weight:4.4},interactive:false}).addTo(map);
+ L.geoJSON(major,{renderer:cv,pane:'base',style:{color:'#FFFFFF',weight:2.6},interactive:false}).addTo(map);
 }).catch(function(){});
 var LB=L.layerGroup().addTo(map);
-CITY.forEach(function(c){L.marker([c[1],c[2]],{pane:'base',interactive:false,keyboard:false,icon:L.divIcon({className:'rt-lbl l'+c[3],html:'<i></i><span>'+c[0]+'</span>',iconSize:[0,0]})}).addTo(LB)});
-AREA.forEach(function(c){L.marker([c[1],c[2]],{pane:'base',interactive:false,keyboard:false,icon:L.divIcon({className:'rt-area'+(c[3]?' sea':''),html:'<span>'+c[0]+'</span>',iconSize:[0,0]})}).addTo(LB)});
+/* sharp map tiles (Esri World Topo: green landscape, mountains, rivers). When the first tile arrives, our drawn relief and labels are hidden;
+   if the tiles cannot load, the drawn map stays as it was */
+var TOPO=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,crossOrigin:true,
+  attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+TOPO.on('tileerror',function(e){e.tile.style.visibility='hidden'});TOPO.once('tileload',function(){map.getContainer().classList.add('tiles-on');/* real tiles cover everything: allow a wider view so the whole route fits */MAPB=MAPB.pad(.5);map.setMaxBounds(MAPB);fitMin();if(!playing&&cur)map.fitBounds(allBounds(),{padding:[70,70],maxZoom:9})});
+CITY.forEach(function(c){L.marker([c[1],c[2]],{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'rt-lbl l'+c[3],html:'<i></i><span>'+c[0]+'</span>',iconSize:[0,0]})}).addTo(LB)});
+AREA.forEach(function(c){L.marker([c[1],c[2]],{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'rt-area'+(c[3]?' sea':''),html:'<span>'+c[0]+'</span>',iconSize:[0,0]})}).addTo(LB)});
 function zcls(){var z=map.getZoom(),c=map.getContainer();c.classList.toggle('z8',z>=8);c.classList.toggle('z9',z>=9)}map.on('zoomend',zcls);zcls();
 /* live tiles: CARTO, then OpenStreetMap; if none loads, our drawn base stays clean */
 var NONE='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',tOk=0,tBad=0,mapTiles,backup=null;
 function watch(l){l.on('tileload',function(){tOk++});l.on('tileerror',function(){tBad++;if(!tOk&&tBad>8&&l===backup){map.removeLayer(l)}})}
-map.attributionControl.addAttribution('Road data © OpenStreetMap');
+
 map.invalidateSize();setTimeout(function(){map.invalidateSize()},300);addEventListener('load',function(){map.invalidateSize()});
 map.on('click',function(){map.scrollWheelZoom.enable()});
-function smoothRoad(g){if(!g||g.length<3)return g;for(var it=0;it<3;it++){var o=[g[0]];for(var k=0;k<g.length-1;k++){var a=g[k],b=g[k+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(g[g.length-1]);g=o}return g}
-var RG=[],LEAD=null;map.createPane('lead').style.zIndex=650;var leadR=L.svg({pane:'lead'});function unLead(){if(LEAD){map.removeLayer(LEAD);LEAD=null}}map.on('popupclose',unLead);function placePop(m){unLead();var pp=m.getPopup(),c=pp&&pp.getElement();if(!c||!map)return;c.classList.remove('pp-side');pp.options.offset=L.point(0,7);pp.update();var W=c.offsetWidth,H=c.offsetHeight,H0=H-20,P=map.latLngToContainerPoint(m.getLatLng()),S=map.getSize(),pts=[];for(var k=1;k<RG.length;k++){var a=map.latLngToContainerPoint(RG[k-1]),b=map.latLngToContainerPoint(RG[k]),n=Math.max(1,Math.ceil(a.distanceTo(b)/12));for(var q=0;q<=n;q++)pts.push(a.add(b.subtract(a).multiplyBy(q/n)))}var cp=car?map.latLngToContainerPoint(car.getLatLng()):null;var C=[{o:[0,7],r:[P.x-W/2,P.y-48-H,P.x+W/2,P.y-41],s:0},{o:[0,H0+64],r:[P.x-W/2,P.y+16,P.x+W/2,P.y+16+H0],s:1},{o:[-(W/2+34),H0/2+22],r:[P.x-34-W,P.y-26-H0/2,P.x-34,P.y-26+H0/2],s:1},{o:[W/2+34,H0/2+22],r:[P.x+34,P.y-26-H0/2,P.x+34+W,P.y-26+H0/2],s:1},{o:[W/2+22,-4],r:[P.x+22,P.y-52-H0,P.x+22+W,P.y-52],s:1},{o:[-(W/2+22),-4],r:[P.x-22-W,P.y-52-H0,P.x-22,P.y-52],s:1},{o:[W/2+22,H0+58],r:[P.x+22,P.y+10,P.x+22+W,P.y+10+H0],s:1},{o:[-(W/2+22),H0+58],r:[P.x-22-W,P.y+10,P.x-22,P.y+10+H0],s:1}],best=null;if(S.x<640)C=C.slice(0,2);C.forEach(function(o,i){var r=o.r,pad=22,sc=i*.3;pts.forEach(function(p){if(p.x>r[0]-pad&&p.x<r[2]+pad&&p.y>r[1]-pad&&p.y<r[3]+pad)sc+=10});if(cp&&cp.x>r[0]-40&&cp.x<r[2]+40&&cp.y>r[1]-40&&cp.y<r[3]+40)sc+=400;var ox=Math.max(0,-r[0])+Math.max(0,r[2]-S.x)+Math.max(0,60-r[1])+Math.max(0,r[3]-S.y+40);sc+=ox*3;if(!best||sc<best.sc)best={sc:sc,o:o}});pp.options.offset=L.point(best.o.o[0],best.o.o[1]);c.classList.toggle('pp-side',!!best.o.s);pp.update();if(best.o.s){var r=best.o.r,E=L.point(Math.min(Math.max(P.x,r[0]+18),r[2]-18),Math.min(Math.max(P.y-30,r[1]+18),r[3]-18)),a=m.getLatLng(),e=map.containerPointToLatLng(E),o={pane:'lead',renderer:leadR,interactive:false};LEAD=L.layerGroup([L.polyline([a,e],L.extend({color:'#fff',weight:7,opacity:.95,lineCap:'round'},o)),L.polyline([a,e],L.extend({color:'#FFF004',weight:3.5,lineCap:'round'},o)),L.circleMarker(e,L.extend({radius:6,color:'#fff',weight:2.5,fillColor:'#FFF004',fillOpacity:1},o)),L.circleMarker(a,L.extend({radius:4,color:'#0F1B2D',weight:2,fillColor:'#FFF004',fillOpacity:1},o))]).addTo(map)}}
-var layer=L.layerGroup().addTo(map),line=null,car=null,marks=[],cur=null,run=0,cache={},paused=false,playing=false,follow=true;
+/* remove out-and-back spurs (the road going into a place and straight back), which made the car swing back and forth */
+function despike(g){var o=[];g.forEach(function(p){var q=o[o.length-1];if(!q||q[0]!==p[0]||q[1]!==p[1])o.push(p)});var ch=true;while(ch&&o.length>2){ch=false;for(var i=1;i<o.length-1;i++){var a=o[i-1],b=o[i],c=o[i+1],cs=Math.cos(b[0]*Math.PI/180),x1=b[0]-a[0],y1=(b[1]-a[1])*cs,x2=c[0]-b[0],y2=(c[1]-b[1])*cs,n=Math.hypot(x1,y1)*Math.hypot(x2,y2);if(!n||(x1*x2+y1*y2)/n<-0.866){o.splice(i,1);ch=true;i=Math.max(0,i-2)}}}return o}
+function smoothRoad(g){if(!g||g.length<3)return g;g=despike(g);if(g.length<3)return g;for(var it=0;it<3;it++){var o=[g[0]];for(var k=0;k<g.length-1;k++){var a=g[k],b=g[k+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(g[g.length-1]);g=o}return g}
+var RG=[],LEAD=null;map.createPane('lead').style.zIndex=650;map.createPane('carP').style.zIndex=660;['r3s','r3d','r3w','r3t','r3h'].forEach(function(n,i){map.createPane(n).style.zIndex=390+i});var leadR=L.svg({pane:'lead'});function unLead(){if(LEAD){map.removeLayer(LEAD);LEAD=null}}map.on('popupclose',unLead);function canPan(dx,dy){var c=map.getCenter(),z=map.getZoom(),p=map.project(c,z),t=map.unproject(p.add([dx,dy]),z),b=map.options.maxBounds;if(b)t=map._limitCenter(t,z,b);var q=map.project(t,z).subtract(p);return[Math.round(q.x),Math.round(q.y)]}
+function needPan(r,S){return[r[0]<12?r[0]-12:r[2]>S.x-12?r[2]-S.x+12:0,r[1]<(S.x<640?72:60)?r[1]-(S.x<640?72:60):r[3]>S.y-40?r[3]-S.y+40:0]}
+var popPan=false,inPop=false;function placePop(m){if(inPop)return;inPop=true;try{placePop0(m)}finally{inPop=false}}
+function placePop0(m){unLead();var pp=m.getPopup(),c=pp&&pp.getElement();if(!c||!map)return;c.classList.remove('pp-side');pp.options.offset=L.point(0,7);pp.update();var W=c.offsetWidth,H=c.offsetHeight,H0=H-20,P=map.latLngToContainerPoint(m.getLatLng()),S=map.getSize(),pts=[];var AV=ARC.length?ARC:RG;for(var k=1;k<AV.length;k++){var a=map.latLngToContainerPoint(AV[k-1]),b=map.latLngToContainerPoint(AV[k]),n=Math.max(1,Math.ceil(a.distanceTo(b)/12));for(var q=0;q<=n;q++)pts.push(a.add(b.subtract(a).multiplyBy(q/n)))}var cp=car?map.latLngToContainerPoint(car.getLatLng()):null;var C=[{o:[0,7],r:[P.x-W/2,P.y-48-H,P.x+W/2,P.y-41],s:0},{o:[0,H0+64],r:[P.x-W/2,P.y+16,P.x+W/2,P.y+16+H0],s:1},{o:[-(W/2+34),H0/2+22],r:[P.x-34-W,P.y-26-H0/2,P.x-34,P.y-26+H0/2],s:1},{o:[W/2+34,H0/2+22],r:[P.x+34,P.y-26-H0/2,P.x+34+W,P.y-26+H0/2],s:1},{o:[W/2+22,-4],r:[P.x+22,P.y-52-H0,P.x+22+W,P.y-52],s:1},{o:[-(W/2+22),-4],r:[P.x-22-W,P.y-52-H0,P.x-22,P.y-52],s:1},{o:[W/2+22,H0+58],r:[P.x+22,P.y+10,P.x+22+W,P.y+10+H0],s:1},{o:[-(W/2+22),H0+58],r:[P.x-22-W,P.y+10,P.x-22,P.y+10+H0],s:1}],best=null;if(S.x<640)C=C.slice(0,2);C=C.concat(C.map(function(o,i){var dx=i>1?(o.o[0]<0?-110:110):0,dy=i===0?-110:i===1?110:0;return{o:[o.o[0]+dx,o.o[1]+dy],r:[o.r[0]+dx,o.r[1]+dy,o.r[2]+dx,o.r[3]+dy],s:1}}));C.forEach(function(o,i){var r=o.r,pad=26,sc=i*.3;pts.forEach(function(p){if(p.x>r[0]-pad&&p.x<r[2]+pad&&p.y>r[1]-pad&&p.y<r[3]+pad)sc+=1000});if(cp&&cp.x>r[0]-40&&cp.x<r[2]+40&&cp.y>r[1]-40&&cp.y<r[3]+40)sc+=3000;var ox=Math.max(0,-r[0])+Math.max(0,r[2]-S.x)+Math.max(0,60-r[1])+Math.max(0,r[3]-S.y+40);var nd=needPan(r,S),cn=canPan(nd[0],nd[1]),res=Math.abs(nd[0]-cn[0])+Math.abs(nd[1]-cn[1]);if(cn[0]||cn[1])pts.forEach(function(p){var x=p.x-cn[0],y=p.y-cn[1];if(x<8||y<8||x>S.x-8||y>S.y-8)sc+=400});sc+=ox+res*150;if(!best||sc<best.sc)best={sc:sc,o:o,ox:ox,cn:cn}});pp.options.offset=L.point(best.o.o[0],best.o.o[1]);c.classList.toggle('pp-side',!!best.o.s);pp.update();if(Math.abs(best.cn[0])+Math.abs(best.cn[1])>2){popPan=true;map.panBy(best.cn,{animate:true,duration:.6})}if(best.o.s){var r=best.o.r,E=L.point(Math.min(Math.max(P.x,r[0]+18),r[2]-18),Math.min(Math.max(P.y-30,r[1]+18),r[3]-18)),a=m.getLatLng(),e=map.containerPointToLatLng(E),o={pane:'lead',renderer:leadR,interactive:false};LEAD=L.layerGroup([L.polyline([a,e],L.extend({color:'#fff',weight:7,opacity:.95,lineCap:'round'},o)),L.polyline([a,e],L.extend({color:'#FFF004',weight:3.5,lineCap:'round'},o)),L.circleMarker(e,L.extend({radius:6,color:'#fff',weight:2.5,fillColor:'#FFF004',fillOpacity:1},o)),L.circleMarker(a,L.extend({radius:4,color:'#0F1B2D',weight:2,fillColor:'#FFF004',fillOpacity:1},o))]).addTo(map)}}
+map.on('moveend',function(){if(popPan){popPan=false;return}for(var i=0;i<marks.length;i++)if(marks[i].isPopupOpen()){placePop(marks[i]);break}});
+var layer=L.layerGroup().addTo(map),trail=[],line=null,car=null,marks=[],cur=null,run=0,cache={},paused=false,playing=false,follow=true;
 var pb=document.getElementById('rtPause');
 function setPause(p){paused=p;if(pb){pb.classList.toggle('on',p);pb.querySelector('span').textContent=p?'გაგრძელება':'პაუზა';pb.setAttribute('aria-pressed',p)}}
 /* everything on this map comes from data/transfer-routes.json: one record per airport route, one record per place (pin + photo) */
@@ -1264,51 +1310,62 @@ function getRoute(key){
 function stopsUI(key){var box=document.getElementById('rtStops');
  box.innerHTML=R[key].map(function(s,i){return '<button type="button" class="rt-stop" data-i="'+i+'"><span class="rt-ph'+(s.both?' two':'')+'">'+PH+(s.both?im(s.img[0],s)+im(s.img[1],s):im(s.img[s.img.length>1?1:0],s))+'</span><i>'+(i+1)+(s.km?' · '+s.km:'')+'</i><b>'+s.n+'</b></button>'}).join('');
  box.querySelectorAll('.rt-stop').forEach(function(b){b.style.setProperty('--d',(+b.dataset.i*80)+'ms');b.onmouseenter=function(){var e=marks[+b.dataset.i]&&marks[+b.dataset.i].getElement();if(e)e.firstChild.classList.add('hov')};b.onmouseleave=function(){var e=marks[+b.dataset.i]&&marks[+b.dataset.i].getElement();if(e)e.firstChild.classList.remove('hov')};b.onclick=function(){stopAnim(key);focus(+b.dataset.i,true)}})}
-function stopAnim(key){run++;playing=false;setPause(false);if(line&&cache[key])line.setLatLngs(cache[key]);if(car){car.remove();car=null}}
+function stopAnim(key){run++;playing=false;setPause(false);setArc(1);if(car){car.remove();car=null}}
 function hl(i){marks.forEach(function(m,k){var e=m.getElement();if(!e)return;e.firstChild.classList.toggle('on',k===i);m.setZIndexOffset(k===i?900:0)});var bar=document.getElementById('rtProg');if(bar&&cur)bar.style.transform='scaleX('+(i/(R[cur].length-1))+')';document.querySelectorAll('.rt-stop').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)})}
-function focus(i,fly){var m=marks[i];if(!m)return;hl(i);if(fly)map.flyTo(m.getLatLng(),Math.max(map.getZoom(),11),{duration:1.2});setTimeout(function(){m.getPopup().options.autoPan=true;m.openPopup()},fly?1250:0)}
-function allBounds(){var b=L.latLngBounds(R[cur].map(function(s){return s.ll}));if(line)b.extend(line.getBounds());return b}
+function focus(i,fly){var m=marks[i];if(!m)return;hl(i);if(fly)map.flyTo(m.getLatLng(),Math.max(map.getZoom(),11),{duration:1.2});setTimeout(function(){m.getPopup().options.autoPan=false;m.openPopup()},fly?1250:0)}
+function setTrail(p){trail.forEach(function(l){l.setLatLngs(p)})}
+/* arc points: a parabola drawn in map pixels at zoom 8, its height a share of the distance; up>0 lifts it, down>0 bends the ground shadow away from it */
+var ARC=[],ARS=[],arcL=[],arcH=null,arcG=null,TR=null,DT=null;
+function arcPts(a,b,up,down){var z=8,pa=map.project(a,z),pb=map.project(b,z),d=pa.distanceTo(pb),H=Math.max(36,Math.min(150,d*.42)),ux=(pb.x-pa.x)/(d||1),uy=(pb.y-pa.y)/(d||1),px=uy,py=-ux;if(py>0||(py===0&&px>0)){px=-px;py=-py}var vx=px*.6,vy=py*.6-.4,vl=Math.hypot(vx,vy)||1;vx/=vl;vy/=vl;var o=[];for(var i=0;i<=120;i++){var t=i/120,k=4*t*(1-t);o.push(map.unproject(L.point(pa.x+(pb.x-pa.x)*t+vx*H*up*k,pa.y+(pb.y-pa.y)*t+vy*H*up*k+H*down*k+(down?5:0)),z))}return o}
+function setArc(f){if(TR&&f>=1){TR.setLatLngs(ARC);if(DT)DT.setLatLngs([ARC[ARC.length-1]])}if(!ARC.length)return;var n=Math.max(1,Math.round(Math.max(0,Math.min(1,f))*120));var a=ARC.slice(0,n+1),b=ARS.slice(0,n+1);arcL.forEach(function(l,i){l.setLatLngs(i?a:b)});if(arcH)arcH.setLatLng(a[a.length-1]);if(arcG)arcG.setLatLng(b[b.length-1])}
+function roadK(){var z=map.getZoom();return Math.max(.75,Math.min(1.45,.85+(z-8)*.22))}
+map.on('zoomend',function(){var k=roadK();layer.eachLayer(function(l){if(l.options&&l.options._w)l.setStyle({weight:l.options._w*k})})});
+function allBounds(){var b=L.latLngBounds(R[cur].map(function(s){return s.ll}));if(ARC.length)b.extend(L.latLngBounds(ARC));return b}
 function show(key,anim){
  if(!R[key])key=RT[0]&&RT[0].id;if(!R[key])return;cur=key;var my=++run;setPause(false);playing=false;
  document.querySelectorAll('.rt-city').forEach(function(b){var on=b.dataset.r===key;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  try{history.replaceState(null,'','?from='+key)}catch(e){}
- var bar=document.getElementById('rtProg');if(bar)bar.style.transform='scaleX(0)';layer.clearLayers();marks=[];line=null;car=null;RG=[];map.closePopup();stopsUI(key);wkLoad(key);
- R[key].forEach(function(s,i,a){var m=L.marker(s.ll,{icon:L.divIcon({className:'',html:'<div class="mpin '+(s.t||'')+'" style="--d:'+(i*130)+'ms"><u></u><b><svg viewBox="0 0 40 52" aria-hidden="true"><path class="bd" d="M20 1C9.5 1 1 9.4 1 19.8 1 33.5 20 51 20 51s19-17.500 19-31.200C39 9.400 30.500 1 20 1z"/><path class="sd" d="M20 1c10.500 0 19 8.400 19 18.800C39 33.500 20 51 20 51z"/><path class="gl" d="M9 9.5c3-4 8-6 12.500-5.200-5 1.500-8.500 4.500-10.200 9.500-1.200-1-2-2.600-2.300-4.300z"/><circle class="hc" cx="20" cy="19.5" r="11"/></svg><em>'+(s.t==='end'?'★':i+1)+'</em></b></div>',iconSize:[40,52],iconAnchor:[20,51],popupAnchor:[0,-48]}),title:s.n,riseOnHover:true}).bindPopup(popHtml(s,i,a),{className:'rt-pop',maxWidth:420,minWidth:240,autoPan:true,autoPanPaddingTopLeft:L.point(40,90),autoPanPaddingBottomRight:L.point(40,40),keepInView:false});m.on('click',function(){if(playing)stopAnim(key);hl(i)});m.on('popupopen',function(){setTimeout(function(){placePop(m)},0)});m.addTo(layer);marks.push(m)});
+ var bar=document.getElementById('rtProg');if(bar)bar.style.transform='scaleX(0)';layer.clearLayers();marks=[];line=null;trail=[];arcL=[];arcH=null;arcG=null;ARC=[];ARS=[];TR=null;DT=null;car=null;RG=[];map.closePopup();stopsUI(key);wkLoad(key);
+ R[key].forEach(function(s,i,a){var m=L.marker(s.ll,{icon:L.divIcon({className:'',html:'<div class="mpin '+(s.t||'')+'" style="--d:'+(i*130)+'ms"><u></u><b><svg viewBox="0 0 40 52" aria-hidden="true"><path class="bd" d="M20 1C9.5 1 1 9.4 1 19.8 1 33.5 20 51 20 51s19-17.500 19-31.200C39 9.400 30.500 1 20 1z"/><path class="sd" d="M20 1c10.500 0 19 8.400 19 18.800C39 33.500 20 51 20 51z"/><path class="gl" d="M9 9.5c3-4 8-6 12.500-5.200-5 1.500-8.500 4.500-10.200 9.500-1.200-1-2-2.600-2.300-4.300z"/><circle class="hc" cx="20" cy="19.5" r="11"/></svg><em>'+(s.t==='end'?'★':i+1)+'</em></b></div>',iconSize:[40,52],iconAnchor:[20,51],popupAnchor:[0,-48]}),title:s.n,riseOnHover:true}).bindPopup(popHtml(s,i,a),{className:'rt-pop',maxWidth:420,minWidth:240,autoPan:false,autoPanPaddingTopLeft:L.point(40,90),autoPanPaddingBottomRight:L.point(40,40),keepInView:false});m.on('click',function(){if(playing)stopAnim(key);hl(i)});m.on('popupopen',function(){setTimeout(function(){placePop(m)},0)});m.addTo(layer);marks.push(m)});
  map.invalidateSize();map.fitBounds(L.latLngBounds(R[key].map(function(s){return s.ll})),{padding:[60,60]});
  getRoute(key).then(function(g){if(my!==run)return;g=smoothRoad(g);
   if(R[key][1].km){stopsUI(key);marks.forEach(function(m,i){m.setPopupContent(popHtml(R[key][i],i,R[key]))})}
-  L.polyline(g,{color:'#ffffff',weight:15,opacity:1,interactive:false}).addTo(layer);
-  L.polyline(g,{color:'#4A556B',weight:11,opacity:1,interactive:false}).addTo(layer);
-  line=L.polyline(anim?[g[0]]:g,{color:'#1B2436',weight:11,opacity:1,lineCap:'round',interactive:false}).addTo(layer);
-  
-  setTimeout(function(){if(my===run&&line)L.polyline(g,{color:'#FFF004',weight:2,lineCap:'butt',dashArray:'8 12',interactive:false}).addTo(layer)},anim?200:0);
-  if(!anim){map.fitBounds(allBounds(),{padding:[60,60]});return}
+  /* the road is a line of small yellow dots along the real route; the little yellow car drives over it */
+  var RS=function(o){o.interactive=false;o.lineCap='round';o.lineJoin='round';o._w=o.weight;o.weight=o.weight*roadK();return o};
+  var P=function(pts,o){o.pane='r3t';return L.polyline(pts,RS(o)).addTo(layer)};
+  ARC=g;TR=P(anim?[g[0]]:g,{color:'#FFF004',weight:5,opacity:1});DT=P(anim?g:[g[g.length-1]],{color:'#FFF004',weight:8,dashArray:'0.1 14'});
+  if(!anim){map.fitBounds(allBounds(),{padding:[70,70],maxZoom:9});return}
   /* where each stop sits along the road */
   var cum=[0];for(var k=1;k<g.length;k++)cum.push(cum[k-1]+dist(g[k-1],g[k]));var tot=cum[cum.length-1]||1;
   var at=R[key].map(function(s){var b=0,bd=1e9;for(var k=0;k<g.length;k++){var d=dist(s.at||s.ll,g[k]);if(d<bd){bd=d;b=k}}return cum[b]});
   for(var z=1;z<at.length;z++)if(at[z]<at[z-1])at[z]=at[z-1];
-  RG=g;car=L.marker(g[0],{icon:L.divIcon({className:'',html:'<div class="rt-auto"><svg viewBox="0 0 30 52"><rect x="1" y="9" width="5" height="10" rx="2" fill="#111"/><rect x="24" y="9" width="5" height="10" rx="2" fill="#111"/><rect x="1" y="34" width="5" height="10" rx="2" fill="#111"/><rect x="24" y="34" width="5" height="10" rx="2" fill="#111"/><rect x="3" y="2" width="24" height="48" rx="10" fill="#FFF004" stroke="#0F1B2D" stroke-width="2"/><path d="M7 17q8-5 16 0l-2 8H9z" fill="#0F1B2D"/><path d="M9 38h12l2 6q-8 3-16 0z" fill="#0F1B2D"/><rect x="9" y="26" width="12" height="11" rx="2" fill="#FFE600" stroke="#0F1B2D"/><circle cx="9" cy="5" r="2" fill="#fff"/><circle cx="21" cy="5" r="2" fill="#fff"/></svg></div>',iconSize:[46,62]}),interactive:false,zIndexOffset:1000}).addTo(layer);
+  RG=g;car=L.marker(g[0],{icon:L.divIcon({className:'',html:'<div class="rt-auto"><svg viewBox="0 0 24 46" aria-hidden="true"><defs><radialGradient id="cSh"><stop offset="0" stop-color="#0F1B2D" stop-opacity=".45"/><stop offset="1" stop-color="#0F1B2D" stop-opacity="0"/></radialGradient><linearGradient id="cBm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBD0" stop-opacity=".75"/><stop offset="1" stop-color="#FFFBD0" stop-opacity="0"/></linearGradient><linearGradient id="cBd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9CF00"/><stop offset=".32" stop-color="#FFF45A"/><stop offset=".68" stop-color="#FFF004"/><stop offset="1" stop-color="#D9BE00"/></linearGradient><linearGradient id="cGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B5878"/><stop offset="1" stop-color="#0F1B2D"/></linearGradient></defs><path d="M6.2 12 1 0h8.4zM17.8 12 23 0h-8.4z" fill="url(#cBm)"/><ellipse cx="12" cy="29" rx="9.6" ry="15.5" fill="url(#cSh)"/><rect x="3.6" y="15.6" width="2.2" height="5" rx="1" fill="#0F1B2D"/><rect x="18.2" y="15.6" width="2.2" height="5" rx="1" fill="#0F1B2D"/><rect x="3.6" y="33.4" width="2.2" height="5" rx="1" fill="#0F1B2D"/><rect x="18.2" y="33.4" width="2.2" height="5" rx="1" fill="#0F1B2D"/><path d="M12 10.6c4.4 0 6.6 1.6 6.9 4.6l.5 19.6c-.1 3.6-2.6 5.8-7.4 5.8s-7.3-2.2-7.4-5.8l.5-19.6c.3-3 2.5-4.6 6.9-4.6z" fill="url(#cBd)" stroke="#0F1B2D" stroke-width=".9"/><path d="M3.9 19.3 2.4 18.6v1.6l1.5.4zM20.1 19.3l1.5-.7v1.6l-1.5.4z" fill="#0F1B2D"/><path d="M7.2 18.4c3.1-1.5 6.5-1.5 9.6 0l-1 4.6H8.2z" fill="url(#cGl)"/><path d="M8.4 31.5h7.2l.9 3.4c-2.9 1.1-6.1 1.1-9 0z" fill="url(#cGl)"/><rect x="8.3" y="23.6" width="7.4" height="7.3" rx="1.6" fill="#FFF45A" stroke="#C9AE00" stroke-width=".5"/><path d="M9 24.4h2.4v5.8H9z" fill="#fff" opacity=".35"/><path d="M6.4 12.4c.9-.6 1.8-.8 2.6-.8l-.4 1.4c-.8 0-1.5.2-2.2.6zM17.6 12.4c-.9-.6-1.8-.8-2.6-.8l.4 1.4c.8 0 1.5.2 2.2.6z" fill="#fff"/><path d="M6.6 38.4l1.8.6v1l-1.9-.6zM17.4 38.4l-1.8.6v1l1.9-.6z" fill="#E5484D"/></svg></div>',iconSize:[24,46],iconAnchor:[12,29]}),pane:'carP',interactive:false,zIndexOffset:5000}).addTo(layer);
   var DUR=tot>150?21000:tot>80?19000:18000,pos=0,idx=0,next=0,last=0,lastPan=0,lastLine=0,sp=1,hd=null;function hdAt(i){var a=g[Math.max(0,Math.min(g.length-2,i))],b=g[Math.max(1,Math.min(g.length-1,i+1))];return Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180),b[0]-a[0])*180/Math.PI}function adiff(x,y){return((y-x+540)%360)-180}
-  map.setView(CL(map.unproject(map.project(g[0],tot>150?8.5:9).subtract([0,map.getSize().y*.2]),tot>150?8.5:9)),tot>150?8.5:9,{animate:true});
+  function ptAt(d){d=Math.max(0,Math.min(tot,d));var lo=0,hi=cum.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(cum[m]<=d)lo=m;else hi=m}var sg=cum[hi]-cum[lo],f=sg>0?(d-cum[lo])/sg:0;return[g[lo][0]+(g[hi][0]-g[lo][0])*f,g[lo][1]+(g[hi][1]-g[lo][1])*f]}
+  function brg(a,b){return Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180),b[0]-a[0])*180/Math.PI}
+  /* the whole arc stays in view while it is drawn */
+  var fitArc=function(){if(my!==run)return;var fb=allBounds(),fz=Math.min(map.getBoundsZoom(fb,false,L.point(130,120)),9);map.setView(fb.getCenter(),Math.max(map.getMinZoom(),Math.floor(fz*2)/2),{animate:true})};
+  if(map._animatingZoom)map.once('zoomend',fitArc);else fitArc();
   playing=true;
   function frame(t){if(my!==run)return;var dt=last?Math.min(60,t-last):0;last=t;
    if(paused){requestAnimationFrame(frame);return}
-   var kA=idx;while(kA<g.length-2&&cum[kA]<pos+tot*.025)kA++;var tw=0,h0=hdAt(idx);for(var q=idx+1;q<=kA;q++)tw=Math.max(tw,Math.abs(adiff(h0,hdAt(q))));var tgt=1-.55*Math.min(1,tw/75);sp+=(tgt-sp)*Math.min(1,dt/400);pos=Math.min(tot,pos+tot*dt/DUR*sp);
+   /* calm, even speed: slow down a little before bends, measured over a stretch of road rather than point by point */
+   var W=Math.max(1.2,tot*.012),tw=Math.abs(adiff(brg(ptAt(pos-W),ptAt(pos)),brg(ptAt(pos),ptAt(pos+W)))),tgt=1-.4*Math.min(1,tw/70);sp+=(tgt-sp)*Math.min(1,dt/900);pos=Math.min(tot,pos+tot*dt/DUR*sp);
    while(idx<g.length-2&&cum[idx+1]<=pos)idx++;
    var a=g[idx],b=g[idx+1]||a,sg=(cum[idx+1]||pos)-cum[idx],f=sg>0?(pos-cum[idx])/sg:0,p=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
-   var pts=g.slice(0,idx+1);pts.push(p);if(t-lastLine>50||pos>=tot){lastLine=t;line.setLatLngs(pts)}car.setLatLng(p);var el=car.getElement();if(el){var k=idx+1;while(k<g.length-1&&cum[k]<pos+3)k++;var th=Math.atan2((g[k][1]-p[1])*Math.cos(p[0]*Math.PI/180),g[k][0]-p[0])*180/Math.PI;hd=hd===null?th:hd+adiff(hd,th)*Math.min(1,dt/220);el.firstChild.style.rotate=hd+'deg'}
+   var pts=g.slice(0,idx+1);pts.push(p);if(t-lastLine>40||pos>=tot){lastLine=t;if(pos>=tot)setArc(1);else if(TR){TR.setLatLngs(pts);DT.setLatLngs([p].concat(g.slice(idx+1)));/* the dots stay fixed on the road while the car eats them: shift the dot pattern by the distance already driven */var Lp=0,q0=map.latLngToLayerPoint(pts[0]);for(var u=1;u<pts.length;u++){var q1=map.latLngToLayerPoint(pts[u]);Lp+=q0.distanceTo(q1);q0=q1}var de=DT.getElement();if(de)de.setAttribute('stroke-dashoffset',(Lp%14).toFixed(2))}}car.setLatLng(p);var el=car.getElement();if(el){var LA=Math.max(.5,tot*.005),th=brg(ptAt(pos-LA*.6),ptAt(pos+LA));hd=hd===null?th:hd+adiff(hd,th)*Math.min(1,dt/320);el.firstChild.style.rotate=hd+'deg'}
    /* stop reached: its card opens, the previous one closes */
-   while(next<at.length&&pos>=at[next]-0.4){marks[next].getPopup().options.autoPan=follow;marks[next].openPopup();hl(next);next++}
-   if(follow&&t-lastPan>700){lastPan=t;map.panTo(CL(map.unproject(map.project(p).subtract([0,map.getSize().y*.2]))),{animate:true,duration:.6,easeLinearity:.5,noMoveStart:true})}
-   if(pos>=tot){playing=false;line.setLatLngs(g);car.setLatLng(g[g.length-1]);marks[marks.length-1].getPopup().options.autoPan=follow;marks[marks.length-1].openPopup();hl(marks.length-1);
-    setTimeout(function(){if(my===run&&follow){map.closePopup();map.fitBounds(allBounds(),{padding:[60,60],animate:true})}},2600);return}
+   while(next<at.length&&pos>=at[next]-0.4){marks[next].getPopup().options.autoPan=false;marks[next].openPopup();hl(next);next++}
+   
+   if(pos>=tot){playing=false;setArc(1);car.setLatLng(g[g.length-1]);marks[marks.length-1].getPopup().options.autoPan=false;marks[marks.length-1].openPopup();hl(marks.length-1);
+    setTimeout(function(){if(my===run&&follow){map.closePopup();map.fitBounds(allBounds(),{padding:[70,70],maxZoom:9,animate:true})}},2600);return}
    requestAnimationFrame(frame)}
   requestAnimationFrame(frame)})}
 /* dragging the map pauses following until replay */
 function free(){follow=false;map.stop();marks.forEach(function(m){var p=m.getPopup();if(p)p.options.autoPan=false})}
 map.on('dragstart',free);
 map.getContainer().addEventListener('wheel',function(){follow=false},{passive:true});
-map.getContainer().addEventListener('click',function(e){if(e.target.closest('.leaflet-control-zoom'))follow=false;else if(e.target.closest('.leaflet-marker-icon'))marks.forEach(function(m){m.getPopup().options.autoPan=true})},true);
+map.getContainer().addEventListener('click',function(e){if(e.target.closest('.leaflet-control-zoom'))follow=false;else if(e.target.closest('.leaflet-marker-icon'))marks.forEach(function(m){m.getPopup().options.autoPan=false})},true);
 function bindCities(){document.querySelectorAll('.rt-city').forEach(function(b){b.onclick=function(){follow=true;show(b.dataset.r,true)}})}
 document.getElementById('rtReplay').onclick=function(){follow=true;show(cur,true)};
 if(pb)pb.onclick=function(){if(!playing){follow=true;show(cur,true);return}setPause(!paused);if(!paused)follow=true};
